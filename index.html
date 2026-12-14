@@ -168,6 +168,28 @@ body .mosaic>img:hover{scale:1.16;rotate:5deg;z-index:3;filter:brightness(1.08) 
 @keyframes lpulse{50%{box-shadow:0 0 0 7px rgba(255,74,95,.05),0 0 10px rgba(255,74,95,.6)}}
 @media (prefers-reduced-motion:reduce){.sc .pin .rp,.vlist .n{animation:none}}
 </style>
+<style>
+/* readable, attractive text */
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.lead{font-size:clamp(17px,1.6vw,19px)!important;line-height:1.6;max-width:56ch!important;color:var(--mute)}
+.lead b,.hero .hp b,.skill p b,.vb .hd p b,#contact p b{color:#ff4a5f;font-weight:600}
+.hero .hp{font-size:clamp(17px,1.8vw,20px)!important;line-height:1.6!important;max-width:44ch!important;color:#d5d6da!important;margin-top:18px}
+.htags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.htags span{font:600 13px Inter,sans-serif;padding:7px 12px;border-radius:99px;color:#f2f0ec;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.htags span:first-child,.htags span:nth-child(2){border-color:rgba(255,74,95,.55);background:rgba(212,20,47,.16)}
+html.js .hero .htags{opacity:0;transform:translateY(24px);transition:opacity .9s .52s,transform .9s cubic-bezier(.2,.8,.2,1) .52s}
+body.s2 .hero .htags{opacity:1;transform:none}
+.stats span{font-size:13.5px;letter-spacing:.01em}
+.skill p,.vlist span{line-height:1.55}
+.skill h3{letter-spacing:-.01em}
+#work .card p{font-size:15px;line-height:1.5}
+#work .card h4{font-size:19px;letter-spacing:-.01em}
+#work .card .role{font-size:12.5px;letter-spacing:.02em}
+#contact p{font-size:18px;line-height:1.6;max-width:46ch}
+#contact p b{color:#fff!important;font-weight:700;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:3px}
+#contact .wipe .wi::after{background:#fff}
+@media (prefers-reduced-motion:reduce){html.js .hero .htags{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 <div class="lb t" aria-hidden="true"></div><div class="lb b" aria-hidden="true"></div>
@@ -224,21 +246,22 @@ nav.top ul a:hover,nav.top ul a:focus-visible{color:#fff;background:#24252a}
 <header class="hero" id="top">
  <div class="wrap">
   <div>
-   <span class="status"><i></i>Open to full-time and long-term roles</span>
+   <span class="status"><i></i>Available for full-time &amp; long-term roles</span>
    <h1>Scorpio<span>Roblox vehicle &amp; systems scripter</span></h1>
-   <p>Luau developer with 4+ years on live Roblox games. I build custom chassis from scratch, rework market chassis, ship the garages, tuning, racing and AI that make vehicle games feel right, direct cinematic cutscenes that make the big moments land, and use analytics, tutorials and mobile/console optimization to keep players coming back. I care about clean code, fast servers and the details players notice.</p>
+   <p class="hp">I build <b>vehicle games players can't put down</b>: custom chassis, racing, garages and <b>cinematic cutscenes</b>. Shipped on live Roblox games with <b>124M+ combined visits</b>.</p>
+   <div class="htags"><span>Custom chassis</span><span>Cinematic cutscenes</span><span>Analytics &amp; retention</span><span>Mobile &amp; console</span><span>Full games</span></div>
    <div class="ctas">
     <a class="btn red" href="#work">See my games</a>
-    <a class="btn" href="https://create.roblox.com/talent/creators/5452843666">Roblox Talent Hub</a>
+    <a class="btn" href="https://create.roblox.com/talent/creators/5452843666">Talent Hub ↗</a>
    </div>
   </div>
   <div class="mosaic" id="mosaic" aria-hidden="true"></div>
  </div>
  <div class="wrap sw"><div class="stats">
-  <div><b>4+ yrs</b><span>Scripting on Roblox</span></div>
-  <div><b>300+</b><span>Systems shipped</span></div>
-  <div><b id="tv">124M+</b><span>Visits on games I've worked on</span></div>
-  <div><b>GMT+5</b><span>PKT, flexible hours</span></div>
+  <div><b>4+ yrs</b><span>Years scripting on Roblox</span></div>
+  <div><b>300+</b><span>Systems shipped to players</span></div>
+  <div><b id="tv">124M+</b><span>Visits across my games</span></div>
+  <div><b>GMT+5</b><span>Time zone · flexible hours</span></div>
  </div></div>
 </header>
 
@@ -264,7 +287,7 @@ nav.top ul a:hover,nav.top ul a:focus-visible{color:#fff;background:#24252a}
 <section id="skills">
  <div class="wrap">
   <h2>What I build</h2>
-  <p class="lead">My main focus is vehicles, but I've also scripted whole games in roleplay, simulator and escape genres, from the first line of code to live updates.</p>
+  <p class="lead"><b>Vehicles are my home turf.</b> I also ship complete games in roleplay, simulator and escape genres, from the first script to live updates.</p>
   <div class="grid">
    <style>
 .vb{grid-column:1/-1;position:relative;overflow:hidden;border-radius:22px;background:radial-gradient(120% 90% at 30% 20%,#2a0a10 0,#141519 55%,#0d0e11 100%);border:1px solid #2a2b30;color:#f2f0ec;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center}
@@ -325,7 +348,7 @@ nav.top ul a:hover,nav.top ul a:focus-visible{color:#fff;background:#24252a}
 @media (prefers-reduced-motion:reduce){.sc *{animation:none!important;transition:none!important}}
 </style>
 <article class="vb" id="vb">
- <div class="hd"><div><h3>Vehicle systems</h3><p>My specialty. Every part of a vehicle game, from the chassis up. Hover or tap a part to see what I build.</p></div><span class="tagc">Specialty</span></div>
+ <div class="hd"><div><h3>Vehicle systems</h3><p>Every part of a vehicle game, from the chassis up. <b>Hover or tap a part</b> to explore.</p></div><span class="tagc">Specialty</span></div>
  <div class="stagev"><svg class="sc" viewBox="0 -70 620 330" overflow="visible" role="img" aria-label="Exploded red supercar with labelled systems">
 <defs>
 <linearGradient id="pt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a5c"/><stop offset=".18" stop-color="#f0222c"/><stop offset=".46" stop-color="#d0101e"/><stop offset=".47" stop-color="#7e0610"/><stop offset=".62" stop-color="#a50a17"/><stop offset="1" stop-color="#3d0207"/></linearGradient>
@@ -472,12 +495,12 @@ nav.top ul a:hover,nav.top ul a:focus-visible{color:#fff;background:#24252a}
 </svg>
 </div>
  <ol class="vlist" id="vlist">
-  <li data-p="1" tabindex="0"><i class="n">1</i><div><b>Custom chassis</b><span>Built from scratch: suspension, physics and handling tuned until driving feels right.</span></div></li>
-  <li data-p="2" tabindex="0"><i class="n">2</i><div><b>Chassis modding</b><span>In-depth changes to established market chassis to fit any game.</span></div></li>
-  <li data-p="3" tabindex="0"><i class="n">3</i><div><b>Racing mechanics</b><span>Races, launches and race flow that feel fast and fair.</span></div></li>
-  <li data-p="4" tabindex="0"><i class="n">4</i><div><b>Garage &amp; tuning</b><span>Engine swaps, tuning, bodykits, aero and tire customization.</span></div></li>
+  <li data-p="1" tabindex="0"><i class="n">1</i><div><b>Custom chassis</b><span>Built from scratch. Suspension, physics and handling tuned until driving feels right.</span></div></li>
+  <li data-p="2" tabindex="0"><i class="n">2</i><div><b>Chassis modding</b><span>Deep reworks of market chassis to fit your game.</span></div></li>
+  <li data-p="3" tabindex="0"><i class="n">3</i><div><b>Racing mechanics</b><span>Launches and race flow that feel fast and fair.</span></div></li>
+  <li data-p="4" tabindex="0"><i class="n">4</i><div><b>Garage &amp; tuning</b><span>Engine swaps, tuning, bodykits, aero and tires.</span></div></li>
   <li data-p="5" tabindex="0"><i class="n">5</i><div><b>Vehicle VFX &amp; cameras</b><span>Lights, effects and camera work that sell the speed.</span></div></li>
-  <li data-p="6" tabindex="0"><i class="n">6</i><div><b>AI racers</b><span>Opponents that drive the track and race back.</span></div></li>
+  <li data-p="6" tabindex="0"><i class="n">6</i><div><b>AI racers</b><span>Opponents that drive the line and fight back.</span></div></li>
  </ol>
 </article>
 <script>
@@ -494,19 +517,19 @@ else{const io=new IntersectionObserver(es=>es.forEach(e=>{vb.classList.toggle('o
 </script>
 
    <article class="skill cine">
-    <div><h3>Cinematic cutscenes</h3><p>One of my most polished skills: camera paths, framing, timing and transitions that turn intros, reveals and race moments into scenes players remember.</p>
+    <div><h3>Cinematic cutscenes</h3><p><b>My most polished skill.</b> Camera paths, framing and timing that turn intros, reveals and race starts into moments players remember.</p>
     <ul><li>Camera paths</li><li>Tweened sequences</li><li>Reveals &amp; intros</li></ul></div>
     <svg viewBox="0 0 190 120" aria-hidden="true"><rect x="4" y="10" width="182" height="100" rx="10" fill="none" stroke="#ff4a5f" stroke-width="3"/><path d="M4 30h182M4 90h182" stroke="#ff4a5f" stroke-width="2" opacity=".5"/><g fill="#ff4a5f" opacity=".7"><rect x="12" y="15" width="10" height="10" rx="2"/><rect x="34" y="15" width="10" height="10" rx="2"/><rect x="56" y="15" width="10" height="10" rx="2"/><rect x="78" y="15" width="10" height="10" rx="2"/><rect x="100" y="15" width="10" height="10" rx="2"/><rect x="122" y="15" width="10" height="10" rx="2"/><rect x="144" y="15" width="10" height="10" rx="2"/><rect x="166" y="15" width="10" height="10" rx="2"/><rect x="12" y="95" width="10" height="10" rx="2"/><rect x="34" y="95" width="10" height="10" rx="2"/><rect x="56" y="95" width="10" height="10" rx="2"/><rect x="78" y="95" width="10" height="10" rx="2"/><rect x="100" y="95" width="10" height="10" rx="2"/><rect x="122" y="95" width="10" height="10" rx="2"/><rect x="144" y="95" width="10" height="10" rx="2"/><rect x="166" y="95" width="10" height="10" rx="2"/></g><path d="M84 46v28l24-14z" fill="#fff"/></svg>
    </article>
    <article class="skill wide">
-    <div><h3>Analytics &amp; player retention</h3><p>I set up funnels and custom analytics events to see exactly how players move through a game, find where they drop off, and close the loopholes that hurt progression and revenue. Then I build guided tutorials and onboarding that teach new players fast and get them hooked from the first minute.</p>
+    <div><h3>Analytics &amp; player retention</h3><p>I track how players really move through your game with <b>funnels and custom events</b>, find where they drop off, and fix it. Then I build <b>onboarding that hooks new players</b> in the first minute.</p>
     <ul><li>Funnels</li><li>Custom events</li><li>Drop-off analysis</li><li>Onboarding tutorials</li><li>Retention</li></ul></div>
     <svg viewBox="0 0 170 130" aria-hidden="true"><path d="M8 10h154l-14 26H22z" fill="#d4142f"/><path d="M26 44h118l-14 26H40z" fill="#d4142f" opacity=".75"/><path d="M44 78h82l-14 26H58z" fill="#d4142f" opacity=".5"/><rect x="70" y="110" width="30" height="14" rx="3" fill="#d4142f" opacity=".3"/></svg>
    </article>
-   <article class="skill"><h3>Complete games</h3><p>Lead and full-stack scripting on new projects: game loop, data, UI, monetization and launch.</p></article>
-   <article class="skill"><h3>Mobile, console &amp; performance</h3><p>Mobile and console optimization (touch and gamepad controls, UI that scales to every screen, smooth frame rates on lower-end devices), plus network traffic reduction and server-authoritative design.</p></article>
-   <article class="skill"><h3>LiveOps</h3><p>Ongoing updates, events and fixes for live games, guided by the data, without breaking what players already own.</p></article>
-   <article class="skill"><h3>Clean, modular code</h3><p>Framework-based structure, Git workflow and code a team can read, extend and debug.</p></article>
+   <article class="skill"><h3>Complete games</h3><p>Lead scripter from day one: core loop, data, UI, monetization and launch.</p></article>
+   <article class="skill"><h3>Mobile, console &amp; performance</h3><p>Touch and gamepad controls, UI that fits every screen and smooth frame rates on low-end devices. Plus lean networking and server authority.</p></article>
+   <article class="skill"><h3>LiveOps</h3><p>Data-driven updates, events and fixes that never break what players already own.</p></article>
+   <article class="skill"><h3>Clean, modular code</h3><p>Framework-based Luau and a Git workflow. Code any team can read, extend and debug.</p></article>
   </div>
  </div>
 </section>
@@ -537,7 +560,7 @@ else{const io=new IntersectionObserver(es=>es.forEach(e=>{vb.classList.toggle('o
 <section id="work">
  <div class="wrap">
   <h2>Games I've worked on</h2>
-  <p class="lead">Every card opens the game on Roblox. More on my <a href="https://create.roblox.com/talent/creators/5452843666">Talent Hub profile</a>. I've also done many private commissions that aren't listed here.<span id="pn"></span></p>
+  <p class="lead"><b>Tap any card to play it.</b><span id="pn"></span> Plus many private commissions not listed here. More on my <a href="https://create.roblox.com/talent/creators/5452843666">Talent Hub</a>.</p>
   <div id="groups"></div>
  </div>
 </section>
@@ -559,7 +582,7 @@ else{const io=new IntersectionObserver(es=>es.forEach(e=>{vb.classList.toggle('o
 <section id="timeline">
  <div class="wrap">
   <h2>Experience</h2>
-  <p class="lead">Professional Roblox work since March 2023, often on several live projects at once.</p>
+  <p class="lead"><b>Shipping on live Roblox games since March 2023</b>, often several at once.</p>
   <div class="tl" id="tl"></div>
   <div class="key"><span><i style="background:var(--red)"></i>Ongoing</span><span><i style="background:var(--mute);opacity:.55"></i>Completed</span></div>
  </div>
@@ -584,7 +607,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  <div class="wrap">
   <div>
    <h2>Let's build something players come back to</h2>
-   <p>Looking for a long-term team or a full-time role, and still open to commissions. My hours are flexible and can match yours. Message me with your project and I'll get back to you.</p>
+   <p>I'm looking for a <b>long-term team or full-time role</b>, and still open to commissions. Flexible hours that match yours. Send me your project and let's talk.</p>
   </div>
   <div class="links">
    <button class="link" id="dc" type="button"><b>Discord</b><span id="dcs">@scorpioplays · tap to copy</span></button>
@@ -608,21 +631,21 @@ document.addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLI
  if(st==='0'){im.dataset.st='1';getFresh().then(m=>{if(m[k]&&m[k]!==im.src)im.src=m[k];else{im.dataset.st='2';im.src=LOCAL[k]?`g-${k}.jpg`:'g-avatar.jpg'}})}
  else if(st==='1'){im.dataset.st='2';im.src=LOCAL[k]?`g-${k}.jpg`:'g-avatar.jpg'}},true);
 const groups=[
- {t:'Built from scratch',s:'Lead or sole scripter from day one',g:[
-  {n:'Escape The Lab',img:'lab',r:'Main Developer · Mysterious Games',d:'Apr 2026 – now',p:'Scripted the complete game.',u:'91464066099071/Escape-The-Lab'},
-  {n:'+1 Speed Pets Escape',img:'speed',r:'Scripter',d:'Dec 2025 – now',p:'Built and manage every system in the project.',u:'140716437839687/1-Speed-Pets-Escape'},
-  {n:'Jump Drive',img:'jumpdrive',r:'Lead Developer · Starshift Games / Allgamez',d:'Jan 2025 – now',p:'Vehicle launcher game created from scratch, now in beta.',u:'109246694072955/Jump-Drive'},
-  {n:'My Anime School',img:'anime',r:'Lead Developer · Rapid Games Studios',d:'Jun 2026 – now',p:'Scripted the whole game as lead scripter.',u:'112640265467336/My-Anime-School'}]},
- {t:'Currently working on',s:'Live and upcoming vehicle games',g:[
-  {n:'Car Tuning Simulator 4',img:'cts4',r:'Current project · Beta',p:'Interiors, gauges, bodykits and aero, engine swaps, engine and suspension tuning, audio and car meets.',u:'104035061118515/Car-Tuning-Simulator-4'},
-  {n:'City Services: Bear Creek',img:'bearcreek',r:'Developer · Rapid Games Studios',d:'Jan 2026 – now',p:'Live operations and updates for a job-based town game full of vehicles and equipment.',u:'9178325092/City-Services-Bear-Creek'},
-  {n:'Car Tuning Simulator 3 LEGACY',img:'cts3',r:'Scripter',d:'Jun 2025 – now',p:'Contributor on the DC Tuning Cars Simulator team.',u:'108400669648606/Car-Tuning-Simulator-3-LEGACY'},
-  {n:'Overdrive 2: Backcountry',img:'overdrive',r:'Current project',p:'A vehicle game I’m currently scripting.',u:'112814546590093/Overdrive-2-Backcountry'}]},
+ {t:'Built from scratch',s:'Lead scripter from day one',g:[
+  {n:'Escape The Lab',img:'lab',r:'Main Developer · Mysterious Games',d:'Apr 2026 – now',p:'The whole game, scripted by me.',u:'91464066099071/Escape-The-Lab'},
+  {n:'+1 Speed Pets Escape',img:'speed',r:'Scripter',d:'Dec 2025 – now',p:'I built and run every system in the game.',u:'140716437839687/1-Speed-Pets-Escape'},
+  {n:'Jump Drive',img:'jumpdrive',r:'Lead Developer · Starshift Games / Allgamez',d:'Jan 2025 – now',p:'Vehicle launcher built from scratch. Now in beta.',u:'109246694072955/Jump-Drive'},
+  {n:'My Anime School',img:'anime',r:'Lead Developer · Rapid Games Studios',d:'Jun 2026 – now',p:'Lead scripter on the entire game.',u:'112640265467336/My-Anime-School'}]},
+ {t:'Currently working on',s:'Live and in development',g:[
+  {n:'Car Tuning Simulator 4',img:'cts4',r:'Current project · Beta',p:'Deep car tuning: interiors, gauges, bodykits, aero, engine swaps and car meets.',u:'104035061118515/Car-Tuning-Simulator-4'},
+  {n:'City Services: Bear Creek',img:'bearcreek',r:'Developer · Rapid Games Studios',d:'Jan 2026 – now',p:'Live updates for a town game packed with jobs and vehicles.',u:'9178325092/City-Services-Bear-Creek'},
+  {n:'Car Tuning Simulator 3 LEGACY',img:'cts3',r:'Scripter',d:'Jun 2025 – now',p:'Scripter on the DC Tuning Cars team.',u:'108400669648606/Car-Tuning-Simulator-3-LEGACY'},
+  {n:'Overdrive 2: Backcountry',img:'overdrive',r:'Current project',p:'Off-road vehicle game, now in testing.',u:'112814546590093/Overdrive-2-Backcountry'}]},
  {t:'Past projects',s:'Contracts on established live games',g:[
-  {n:'DC Crash Cars Simulator',img:'crash',r:'Scripter',d:'May 2024 – Feb 2025',p:'UI upgrades, vehicle VFX, tire customization, camera tuning and garage teleport.',u:'9739393895/DISCONTINUED'},
-  {n:'Work at an Ice Cream Parlor',img:'icecream',r:'Scripter · Glace',d:'Jan 2024 – Sep 2025',p:'Bug fixing, optimization, new systems and a full game rework.',u:'364483307/Work-at-an-Ice-Cream-Parlor'},
-  {n:'Work as a Lifeguard Roleplay',img:'lifeguard',r:'Scripter · BeachBlox',d:'Jan 2024 – Jul 2025',p:'Tools, vehicles, NPC dialogue, prison systems, global leaderboards and monetization.',u:'3438235544/Work-as-a-Lifeguard-Roleplay'},
-  {n:'Work at a Salon Roleplay',img:'salon',r:'Scripter · ICE Saloon',d:'Mar 2023 – Jan 2024',p:'All gameplay mechanics and UI, ranking API, tipping, leaderboards and a map revamp.',u:'11238573288/Work-at-a-Salon-Roleplay'}]}
+  {n:'DC Crash Cars Simulator',img:'crash',r:'Scripter',d:'May 2024 – Feb 2025',p:'UI, vehicle VFX, tire customization, cameras and garage teleport.',u:'9739393895/DISCONTINUED'},
+  {n:'Work at an Ice Cream Parlor',img:'icecream',r:'Scripter · Glace',d:'Jan 2024 – Sep 2025',p:'Bug fixes, optimization, new systems and a full rework.',u:'364483307/Work-at-an-Ice-Cream-Parlor'},
+  {n:'Work as a Lifeguard Roleplay',img:'lifeguard',r:'Scripter · BeachBlox',d:'Jan 2024 – Jul 2025',p:'Tools, vehicles, NPC dialogue, leaderboards and monetization.',u:'3438235544/Work-as-a-Lifeguard-Roleplay'},
+  {n:'Work at a Salon Roleplay',img:'salon',r:'Scripter · ICE Saloon',d:'Mar 2023 – Jan 2024',p:'All gameplay and UI, ranking API, tipping and a map revamp.',u:'11238573288/Work-at-a-Salon-Roleplay'}]}
 ];
 const MO={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
 const pd=s=>{const m=/(\w{3}) (\d{4})/.exec(s||'');return m?(+m[2])*12+MO[m[1]]:Infinity};
