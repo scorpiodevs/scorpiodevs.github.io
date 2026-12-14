@@ -105,6 +105,69 @@ html.js .card.rv.in .art{clip-path:inset(0 0 0 0)}
 .prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:linear-gradient(90deg,#d4142f,#ff4a5f);transform:scaleX(0);transform-origin:left;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.ttl,.prog{display:none}.hero{transform:none!important}html.js .card.rv .art{clip-path:none}.wipe .wi::after{transform:scaleX(1);transition:none}}
 </style>
+<style>
+/* hero icon hover */
+.mosaic>img{cursor:pointer;position:relative}
+body.idle .mosaic>img{transition:scale .35s cubic-bezier(.2,.9,.3,1.3),rotate .35s cubic-bezier(.2,.9,.3,1.3),filter .3s,box-shadow .3s,opacity .3s;transition-delay:0s}
+@media(hover:hover){
+body .mosaic:hover>img{filter:brightness(.5) saturate(.6)}
+body .mosaic>img:hover{scale:1.16;rotate:5deg;z-index:3;filter:brightness(1.08) saturate(1.15);box-shadow:0 0 0 3px #ff4a5f,0 18px 40px rgba(212,20,47,.55),0 0 60px rgba(255,74,95,.35);animation-play-state:paused}}
+.tip{position:fixed;left:0;top:0;z-index:70;width:290px;pointer-events:none;border-radius:16px;overflow:hidden;background:rgba(16,16,20,.9);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,74,95,.25);color:#f2f0ec;opacity:0;scale:.92;transition:opacity .2s,scale .25s cubic-bezier(.2,.9,.3,1.3);font:14px/1.45 Inter,sans-serif}
+.tip.on{opacity:1;scale:1}
+.tip::before{content:"";display:block;height:3px;background:linear-gradient(90deg,#d4142f,#ff4a5f,#ff9a5a)}
+.tip .tb{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:14px 14px 10px}
+.tip img{width:52px;height:52px;border-radius:12px;object-fit:cover}
+.tip h5{margin:0;font:700 16px/1.2 "Chakra Petch",sans-serif}
+.tip .tr{color:#ff7a8c;font-size:12.5px;font-weight:600;margin-top:3px}
+.tip p{margin:0;padding:0 14px 10px;color:#c3c5cb;font-size:13.5px}
+.tip .ts{display:flex;gap:10px;flex-wrap:wrap;padding:0 14px 12px;font-size:12.5px;color:#d9d7de}
+.tip .ts span{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.07)}
+.tip .ts i{width:7px;height:7px;border-radius:50%;background:#2fd36b;box-shadow:0 0 0 3px rgba(47,211,107,.25)}
+.tip .tg{padding:9px 14px;border-top:1px solid rgba(255,255,255,.08);font-size:12.5px;font-weight:600;color:#ff9aa8}
+@keyframes spot{0%,100%{box-shadow:0 0 0 0 rgba(255,74,95,0)}15%,55%{box-shadow:0 0 0 4px #ff4a5f,0 0 50px rgba(255,74,95,.55)}}
+.card.spot{animation:spot 2.6s ease;position:relative;z-index:2}
+@media (prefers-reduced-motion:reduce){.tip{transition:none}body .mosaic>img:hover{rotate:0deg}}
+</style>
+<style>
+/* ---- animated game cards ---- */
+@property --ga{syntax:'<angle>';inherits:false;initial-value:0deg}
+#work .card{--cut:20px;position:relative;isolation:isolate;background:none!important;border:0!important;border-radius:0!important;padding:2px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+#work .card::before{content:"";position:absolute;inset:0;z-index:-2;background:conic-gradient(from var(--ga),#d4142f,#ff4a5f 14%,#ffb06a 22%,transparent 34%,transparent 60%,#7c3aed 78%,#d4142f);animation:gspin 5s linear infinite;animation-delay:calc(var(--n,0)*-.7s)}
+#work .card::after{content:"";position:absolute;inset:2px;z-index:-1;background:var(--bg,#111214);clip-path:polygon(calc(var(--cut) - 1px) 0,100% 0,100% calc(100% - var(--cut) + 1px),calc(100% - var(--cut) + 1px) 100%,0 100%,0 calc(var(--cut) - 1px))}
+@keyframes gspin{to{--ga:360deg}}
+#work .card .art img{animation:kb 16s ease-in-out infinite alternate;animation-delay:calc(var(--n,0)*-2.3s);transition:scale .5s}
+@keyframes kb{0%{transform:scale(1.05) translate(0,0)}100%{transform:scale(1.17) translate(-3%,-2%)}}
+#work .card:hover .art img{scale:1.07}
+#work .card .art::before{content:"";position:absolute;inset:auto 0 0 0;height:45%;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(10,10,14,.55),transparent)}
+#work .card .art::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.32) 50%,transparent 62%);transform:translateX(-130%);animation:shine 6s ease-in-out infinite;animation-delay:calc(var(--n,0)*-.9s)}
+@keyframes shine{0%,72%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+#work .card .live{z-index:2}
+#work .card .play{display:inline-flex;align-items:center;gap:6px;width:max-content;padding:8px 16px;border-radius:99px;color:#fff;background:linear-gradient(90deg,#d4142f,#ff4a5f,#d4142f);background-size:200% 100%;animation:pshim 3.2s linear infinite}
+@keyframes pshim{to{background-position:-200% 0}}
+#work .card:hover::before{animation-duration:1.5s;filter:brightness(1.25)}
+#work .card.spot{animation:spot2 .7s ease 3}
+#work .card.spot::before{animation-duration:.8s;filter:brightness(1.5) saturate(1.3)}
+@keyframes spot2{50%{scale:1.035}}
+#work .card.paused::before,#work .card.paused .art img,#work .card.paused .art::after,#work .card.paused .play{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){#work .card::before,#work .card .art img,#work .card .art::after,#work .card .play{animation:none}}
+</style>
+<style>
+/* hotspot pins */
+.sc .pin .dot{fill:#ff4a5f!important;stroke:#fff!important;stroke-width:1.5!important;filter:drop-shadow(0 0 4px #ff4a5f)}
+.sc .pin .rp{fill:none!important;stroke:#ff4a5f!important;stroke-width:1.6!important;transform-box:fill-box;transform-origin:center;animation:rip 1.8s ease-out infinite}
+.sc .pin .ld{fill:none;stroke:#ff4a5f;stroke-width:1.2;stroke-dasharray:120;stroke-dashoffset:120;transition:stroke-dashoffset .8s cubic-bezier(.7,0,.2,1)}
+.vb.ready .sc .pin .ld{stroke-dashoffset:0}
+.sc .pin .lb{opacity:0;transform-box:fill-box;transform-origin:center;scale:.8;transition:opacity .4s .5s,scale .4s .5s cubic-bezier(.2,.9,.3,1.3)}
+.vb.ready .sc .pin .lb{opacity:1;scale:1}
+.sc .pin .lb rect{fill:rgba(13,14,17,.88)!important;stroke:rgba(255,74,95,.8)!important;stroke-width:1!important}
+.sc .pin .lb text{fill:#fff!important;font:700 9.5px Inter,sans-serif!important;letter-spacing:1.1px;text-anchor:middle}
+.vb[data-hl="1"] .p1 .lb rect,.vb[data-hl="2"] .p2 .lb rect,.vb[data-hl="3"] .p3 .lb rect,.vb[data-hl="4"] .p4 .lb rect,.vb[data-hl="5"] .p5 .lb rect,.vb[data-hl="6"] .p6 .lb rect{fill:#d4142f!important;stroke:#fff!important}
+@keyframes rip{from{scale:1;opacity:.9}to{scale:3.2;opacity:0}}
+.vlist .n{font-size:0!important;width:12px!important;height:12px!important;margin:5px 0 0 8px;border:0!important;background:#ff4a5f;box-shadow:0 0 0 4px rgba(255,74,95,.18),0 0 10px rgba(255,74,95,.6);animation:lpulse 2s ease-in-out infinite}
+.vlist li.on .n{background:#fff;box-shadow:0 0 0 5px rgba(255,74,95,.5),0 0 14px #ff4a5f}
+@keyframes lpulse{50%{box-shadow:0 0 0 7px rgba(255,74,95,.05),0 0 10px rgba(255,74,95,.6)}}
+@media (prefers-reduced-motion:reduce){.sc .pin .rp,.vlist .n{animation:none}}
+</style>
 </head>
 <body>
 <div class="lb t" aria-hidden="true"></div><div class="lb b" aria-hidden="true"></div>
@@ -263,112 +326,148 @@ nav.top ul a:hover,nav.top ul a:focus-visible{color:#fff;background:#24252a}
 </style>
 <article class="vb" id="vb">
  <div class="hd"><div><h3>Vehicle systems</h3><p>My specialty. Every part of a vehicle game, from the chassis up. Hover or tap a part to see what I build.</p></div><span class="tagc">Specialty</span></div>
- <div class="stagev"><svg class="sc" viewBox="0 -70 620 330" overflow="visible" role="img" aria-label="Exploded supercar with labelled systems">
+ <div class="stagev"><svg class="sc" viewBox="0 -70 620 330" overflow="visible" role="img" aria-label="Exploded red supercar with labelled systems">
 <defs>
-<linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4a"/><stop offset=".22" stop-color="#ee1a24"/><stop offset=".62" stop-color="#c00b19"/><stop offset="1" stop-color="#5e040e"/></linearGradient>
-<linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b6474"/><stop offset=".45" stop-color="#1a1e26"/><stop offset="1" stop-color="#05070a"/></linearGradient>
-<linearGradient id="cr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6fa"/><stop offset=".5" stop-color="#9aa1ad"/><stop offset="1" stop-color="#4b505a"/></linearGradient>
-<radialGradient id="ct"><stop offset=".7" stop-color="#16171b"/><stop offset=".92" stop-color="#2c2e35"/><stop offset="1" stop-color="#0a0a0c"/></radialGradient>
-<linearGradient id="chi" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<linearGradient id="cbm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffbe0" stop-opacity=".85"/><stop offset="1" stop-color="#fffbe0" stop-opacity="0"/></linearGradient>
+<linearGradient id="pt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a5c"/><stop offset=".18" stop-color="#f0222c"/><stop offset=".46" stop-color="#d0101e"/><stop offset=".47" stop-color="#7e0610"/><stop offset=".62" stop-color="#a50a17"/><stop offset="1" stop-color="#3d0207"/></linearGradient>
+<linearGradient id="pk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".12" stop-color="#000" stop-opacity="0"/><stop offset=".88" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+<linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b8696"/><stop offset=".35" stop-color="#2a313c"/><stop offset=".36" stop-color="#151a22"/><stop offset="1" stop-color="#03050a"/></linearGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="sc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a030b"/><stop offset=".6" stop-color="#1c0105"/><stop offset="1" stop-color="#000"/></linearGradient>
+<linearGradient id="rm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9ecf1"/><stop offset=".45" stop-color="#8c939e"/><stop offset=".55" stop-color="#5a606b"/><stop offset="1" stop-color="#c3c8d0"/></linearGradient>
+<radialGradient id="ty" cx=".5" cy=".5" r=".5"><stop offset=".72" stop-color="#121316"/><stop offset=".9" stop-color="#26282e"/><stop offset=".97" stop-color="#18191d"/><stop offset="1" stop-color="#050506"/></radialGradient>
+<radialGradient id="ao" cx=".5" cy=".5" r=".5"><stop offset=".6" stop-color="#000" stop-opacity=".9"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="cbm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffbe0" stop-opacity=".8"/><stop offset="1" stop-color="#fffbe0" stop-opacity="0"/></linearGradient>
 <radialGradient id="cfl"><stop offset="0" stop-color="#fff4c2"/><stop offset=".4" stop-color="#ffb12e"/><stop offset="1" stop-color="#ff3d00" stop-opacity="0"/></radialGradient>
-<linearGradient id="cfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="cfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <mask id="cmk"><rect x="0" y="220" width="620" height="60" fill="url(#cfade)"/></mask>
-<path id="cbody" d="M54 184L46 160Q46 140 74 134L152 126C186 120 204 104 224 90C250 74 300 68 332 72C356 76 374 94 396 108L424 114C444 110 462 110 480 114C514 122 540 130 556 140Q568 148 566 160L558 178 544 184H512A52 52 0 0 0 408 184H200A52 52 0 0 0 100 184Z"/>
+<path id="cbody" d="M60 196 46 182 44 156Q44 138 52 128L60 124 140 120Q176 118 196 112C220 102 250 90 286 86 318 84 342 88 360 96 380 106 396 122 410 130L458 138C490 140 520 144 540 150 556 155 562 160 562 168L560 184 550 194H487A48 48 0 1 0 393 194H191A48 48 0 1 0 97 194Z"/>
 <clipPath id="ccl"><use href="#cbody"/></clipPath>
 <g id="cwheel">
- <circle r="44" fill="url(#ct)"/><circle r="41" fill="none" stroke="#3a3c44" stroke-width="1.5"/>
- <circle r="31" fill="#2a2c33"/>
- <circle r="25" fill="#5b5f68"/><g fill="#2a2c33"><circle cx="0" cy="-17" r="1.6"/><circle cx="16" cy="-5" r="1.6"/><circle cx="10" cy="14" r="1.6"/><circle cx="-10" cy="14" r="1.6"/><circle cx="-16" cy="-5" r="1.6"/><circle cx="8" cy="-19" r="1.3"/><circle cx="19" cy="6" r="1.3"/><circle cx="0" cy="20" r="1.3"/><circle cx="-19" cy="6" r="1.3"/><circle cx="-8" cy="-19" r="1.3"/></g>
- <path d="M-20-21A29 29 0 0 1 4-29L5-20A20 20 0 0 0-12-14Z" fill="#ffcc00" stroke="#7a5d00" stroke-width=".8"/>
- <g class="spin"><g fill="url(#cr)" stroke="#2f3238" stroke-width=".8">
-  <path d="M-2.5-6 -4-29H4L2.5-6Z"/><path d="M-2.5-6 -4-29H4L2.5-6Z" transform="rotate(72)"/><path d="M-2.5-6 -4-29H4L2.5-6Z" transform="rotate(144)"/><path d="M-2.5-6 -4-29H4L2.5-6Z" transform="rotate(216)"/><path d="M-2.5-6 -4-29H4L2.5-6Z" transform="rotate(288)"/>
-  <path d="M-1.6-6 4-28.5 8-27.5 1.6-6Z" transform="rotate(36)"/><path d="M-1.6-6 4-28.5 8-27.5 1.6-6Z" transform="rotate(108)"/><path d="M-1.6-6 4-28.5 8-27.5 1.6-6Z" transform="rotate(180)"/><path d="M-1.6-6 4-28.5 8-27.5 1.6-6Z" transform="rotate(252)"/><path d="M-1.6-6 4-28.5 8-27.5 1.6-6Z" transform="rotate(324)"/></g>
-  <circle r="31" fill="none" stroke="url(#cr)" stroke-width="3"/>
-  <circle r="7" fill="#1b1c20" stroke="url(#cr)" stroke-width="2"/><circle r="2.5" fill="#d4142f"/></g>
+ <ellipse cx="0" cy="40" rx="44" ry="4" fill="#000" opacity=".55"/>
+ <circle r="40" fill="url(#ty)"/>
+ <path d="M-30-26A40 40 0 0 1 26-30" fill="none" stroke="#3a3d45" stroke-width="2" opacity=".8"/>
+ <circle r="29.5" fill="#15161a"/>
+ <circle r="22" fill="#3c3f47"/>
+ <g fill="#25272d"><circle cx="0" cy="-15" r="1.4"/><circle cx="14.3" cy="-4.6" r="1.4"/><circle cx="8.8" cy="12.1" r="1.4"/><circle cx="-8.8" cy="12.1" r="1.4"/><circle cx="-14.3" cy="-4.6" r="1.4"/><circle cx="7.5" cy="-13" r="1.1"/><circle cx="14.3" cy="4.6" r="1.1"/><circle cx="0" cy="15" r="1.1"/><circle cx="-14.3" cy="4.6" r="1.1"/><circle cx="-7.5" cy="-13" r="1.1"/></g>
+ <path d="M-24-12A27 27 0 0 1-6-26L-3-19A20 20 0 0 0-17-9Z" fill="#d4142f" stroke="#5c0610" stroke-width=".8"/><path d="M-19-16-10-22" stroke="#fff" stroke-width="1.2" opacity=".7"/>
+ <g class="spin">
+  <g fill="url(#rm)" stroke="#2c2f36" stroke-width=".7">
+   <path d="M-4.2-7 -5.5-28.5Q0-30 5.5-28.5L4.2-7Q0-8.5-4.2-7Z"/><path d="M-4.2-7 -5.5-28.5Q0-30 5.5-28.5L4.2-7Q0-8.5-4.2-7Z" transform="rotate(72)"/><path d="M-4.2-7 -5.5-28.5Q0-30 5.5-28.5L4.2-7Q0-8.5-4.2-7Z" transform="rotate(144)"/><path d="M-4.2-7 -5.5-28.5Q0-30 5.5-28.5L4.2-7Q0-8.5-4.2-7Z" transform="rotate(216)"/><path d="M-4.2-7 -5.5-28.5Q0-30 5.5-28.5L4.2-7Q0-8.5-4.2-7Z" transform="rotate(288)"/>
+  </g>
+  <g stroke="#1a1c21" stroke-width="1.2"><path d="M0-9V-27"/><path d="M0-9V-27" transform="rotate(72)"/><path d="M0-9V-27" transform="rotate(144)"/><path d="M0-9V-27" transform="rotate(216)"/><path d="M0-9V-27" transform="rotate(288)"/></g>
+  <circle r="29.5" fill="none" stroke="url(#rm)" stroke-width="2.6"/>
+  <circle r="27.6" fill="none" stroke="#1d1f24" stroke-width=".9"/>
+  <circle r="7.5" fill="url(#rm)" stroke="#2c2f36" stroke-width=".8"/>
+  <path d="M0-6 5.7-1.9 3.5 4.9H-3.5L-5.7-1.9Z" fill="#d4142f"/><circle r="1.6" fill="#1b1c20"/>
+ </g>
 </g>
-<g id="cghost"><use href="#cbody" fill="none" stroke-width="3"/><circle cx="150" cy="178" r="40" fill="none" stroke-width="3"/><circle cx="460" cy="178" r="40" fill="none" stroke-width="3"/></g>
+<g id="cghost"><use href="#cbody" fill="none" stroke-width="3"/><circle cx="144" cy="181" r="38" fill="none" stroke-width="3"/><circle cx="440" cy="181" r="38" fill="none" stroke-width="3"/></g>
 </defs>
 
-<!-- AI racers (background lane) -->
+<!-- 6 AI racers -->
 <g class="p6 part ai">
  <g class="lane l1"><g transform="translate(0,-40) scale(.42)" stroke="#a78bfa" style="filter:drop-shadow(0 0 6px #7c3aed)"><use href="#cghost"/></g></g>
  <g class="lane l2"><g transform="translate(250,-12) scale(.36)" stroke="#2dd4bf" style="filter:drop-shadow(0 0 6px #0d9488)"><use href="#cghost"/></g></g>
- <g class="pin" transform="translate(150,-58)"><circle r="12"/><text y="4.5">6</text></g>
+ <g class="pin"><path class="ld" d="M118 -34L102 -60H86"/><circle class="rp" cx="118" cy="-34" r="5"/><circle class="dot" cx="118" cy="-34" r="4"/><g class="lb"><rect x="9" y="-69" width="77" height="18" rx="4"/><text x="48" y="-56.5">AI RACERS</text></g></g>
 </g>
 
-<!-- speed streaks + road -->
-<g class="fx" stroke="#ffd3da" stroke-linecap="round" stroke-width="2.2">
- <line class="sl" style="--d:0s" x1="470" y1="70" x2="560" y2="70" opacity=".6"/>
- <line class="sl" style="--d:.4s" x1="520" y1="120" x2="610" y2="120" opacity=".45"/>
- <line class="sl" style="--d:.8s" x1="440" y1="40" x2="500" y2="40" opacity=".5"/>
- <line class="sl" style="--d:.25s" x1="540" y1="160" x2="615" y2="160" opacity=".4"/>
+<g class="fx" stroke="#ffd3da" stroke-linecap="round" stroke-width="2">
+ <line class="sl" style="--d:0s" x1="470" y1="64" x2="560" y2="64" opacity=".55"/>
+ <line class="sl" style="--d:.4s" x1="520" y1="112" x2="610" y2="112" opacity=".4"/>
+ <line class="sl" style="--d:.8s" x1="440" y1="36" x2="500" y2="36" opacity=".45"/>
+ <line class="sl" style="--d:.25s" x1="540" y1="150" x2="615" y2="150" opacity=".35"/>
 </g>
-<rect x="-20" y="220" width="660" height="3" fill="#2a2b30"/>
-<g class="rd"><g fill="#ffd3da" opacity=".35"><rect x="0" y="236" width="44" height="3" rx="1.5"/><rect x="90" y="236" width="44" height="3" rx="1.5"/><rect x="180" y="236" width="44" height="3" rx="1.5"/><rect x="270" y="236" width="44" height="3" rx="1.5"/><rect x="360" y="236" width="44" height="3" rx="1.5"/><rect x="450" y="236" width="44" height="3" rx="1.5"/><rect x="540" y="236" width="44" height="3" rx="1.5"/><rect x="630" y="236" width="44" height="3" rx="1.5"/></g></g>
-<ellipse cx="306" cy="220" rx="270" ry="10" fill="#000" opacity=".6"/>
+<rect x="-20" y="220" width="660" height="2" fill="#2a2b30"/>
+<g class="rd"><g fill="#ffd3da" opacity=".3"><rect x="0" y="236" width="44" height="3" rx="1.5"/><rect x="90" y="236" width="44" height="3" rx="1.5"/><rect x="180" y="236" width="44" height="3" rx="1.5"/><rect x="270" y="236" width="44" height="3" rx="1.5"/><rect x="360" y="236" width="44" height="3" rx="1.5"/><rect x="450" y="236" width="44" height="3" rx="1.5"/><rect x="540" y="236" width="44" height="3" rx="1.5"/><rect x="630" y="236" width="44" height="3" rx="1.5"/></g></g>
+<ellipse cx="300" cy="219" rx="270" ry="9" fill="#000" opacity=".7"/>
 
 <!-- reflection -->
-<g mask="url(#cmk)" opacity=".9"><g transform="translate(0,440) scale(1,-1)"><use href="#cbody" fill="#c00b19"/><use href="#cwheel" x="150" y="178"/><use href="#cwheel" x="460" y="178"/></g></g>
+<g mask="url(#cmk)"><g transform="translate(0,440) scale(1,-1)"><use href="#cbody" fill="#a50a17"/><use href="#cwheel" x="144" y="181"/><use href="#cwheel" x="440" y="181"/></g></g>
 
 <!-- 1 chassis -->
 <g class="p1 part">
- <path d="M70 186H560L548 196H84Z" fill="#17181c"/>
- <path d="M100 190H520" stroke="#3b3d45" stroke-width="2"/>
- <g fill="none" stroke="#9aa1ad" stroke-width="2.2"><path d="M138 150l24 6-24 6 24 6-24 6 24 6"/><path d="M448 150l24 6-24 6 24 6-24 6 24 6"/></g>
- <rect x="230" y="184" width="150" height="8" rx="2" fill="#2a2c33"/>
- <g class="pin" transform="translate(305,212)"><circle r="12"/><text y="4.5">1</text></g>
+ <path d="M70 196H552L540 205H86Z" fill="#141518"/>
+ <path d="M96 200H520" stroke="#34363d" stroke-width="2"/>
+ <g fill="none" stroke="#9aa1ad" stroke-width="2"><path d="M134 150l20 5-20 5 20 5-20 5 20 5"/><path d="M430 150l20 5-20 5 20 5-20 5 20 5"/></g>
+ <path d="M188 190 396 190" stroke="#2a2c33" stroke-width="8"/>
+ <g class="pin"><path class="ld" d="M296 198L273 234H250"/><circle class="rp" cx="296" cy="198" r="5"/><circle class="dot" cx="296" cy="198" r="4"/><g class="lb"><rect x="186" y="225" width="64" height="18" rx="4"/><text x="218" y="237.5">CHASSIS</text></g></g>
 </g>
 
-<!-- 4 engine (mid-mounted, revealed when exploded) -->
+<!-- 4 engine (mid-mounted) -->
 <g class="p4 part">
- <rect x="96" y="140" width="104" height="34" rx="6" fill="#2b2d34"/>
- <g fill="#d4142f"><rect x="104" y="137" width="40" height="12" rx="3"/><rect x="152" y="137" width="40" height="12" rx="3"/></g>
- <g stroke="#ff8a8a" stroke-width="1.4"><path d="M108 143h32M156 143h32"/></g>
- <g stroke="#6b6f7a" stroke-width="2"><path d="M104 156h88M104 163h88M104 170h88"/></g>
- <path d="M58 168h40" stroke="#a7acb6" stroke-width="5" stroke-linecap="round"/><path d="M58 176h40" stroke="#a7acb6" stroke-width="5" stroke-linecap="round"/>
- <g class="pin" transform="translate(148,110)"><circle r="12"/><text y="4.5">4</text></g>
+ <rect x="90" y="136" width="112" height="40" rx="6" fill="#26282e"/>
+ <g fill="#c4101e"><rect x="98" y="130" width="44" height="12" rx="3"/><rect x="150" y="130" width="44" height="12" rx="3"/></g>
+ <g stroke="#ff8a8a" stroke-width="1.2"><path d="M102 136h36M154 136h36"/></g>
+ <g stroke="#646874" stroke-width="2"><path d="M98 152h96M98 159h96M98 166h96"/></g>
+ <g stroke="#a7acb6" stroke-width="4.5" stroke-linecap="round"><path d="M50 172h42M50 180h42"/></g>
+ <g class="pin"><path class="ld" d="M120 126L135 80H150"/><circle class="rp" cx="120" cy="126" r="5"/><circle class="dot" cx="120" cy="126" r="4"/><g class="lb"><rect x="150" y="71" width="117" height="18" rx="4"/><text x="208" y="83.5">ENGINE &amp; TUNING</text></g></g>
 </g>
 
 <!-- 2 body -->
 <g class="p2 part">
- <g class="fl"><ellipse cx="34" cy="172" rx="18" ry="5" fill="url(#cfl)"/><ellipse cx="38" cy="172" rx="8" ry="2.4" fill="#fff6d0"/></g>
- <use href="#cbody" fill="url(#cb)" stroke="#3a0208" stroke-width="1.6"/>
+ <g class="fl"><ellipse cx="34" cy="177" rx="16" ry="4.5" fill="url(#cfl)"/><ellipse cx="38" cy="177" rx="7" ry="2.2" fill="#fff6d0"/></g>
+ <use href="#cbody" fill="url(#pt)"/>
+ <use href="#cbody" fill="url(#pk)"/>
  <g clip-path="url(#ccl)">
-  <path d="M70 140C160 124 230 104 300 96 380 92 470 112 560 140L560 132C470 104 380 84 300 88 230 96 160 116 70 132Z" fill="#fff" opacity=".18"/>
-  <path d="M160 128C190 120 206 108 222 96" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none"/>
-  <path d="M420 118C450 112 478 114 520 126" stroke="#fff" stroke-opacity=".4" stroke-width="3" fill="none"/>
-  <path d="M60 170H560" stroke="#3a0208" stroke-opacity=".5" stroke-width="10"/>
-  <rect class="glint" x="0" y="60" width="50" height="140" fill="url(#chi)" transform="skewX(-22)"/>
+  <!-- arch shadows -->
+  <circle cx="144" cy="188" r="54" fill="url(#ao)" opacity=".85"/><circle cx="440" cy="188" r="54" fill="url(#ao)" opacity=".85"/><path d="M97 194A48 48 0 1 1 191 194" fill="none" stroke="#ff7a70" stroke-opacity=".35" stroke-width="1.2"/><path d="M393 194A48 48 0 1 1 487 194" fill="none" stroke="#ff7a70" stroke-opacity=".35" stroke-width="1.2"/>
+  <!-- side scoop -->
+  <path d="M312 146C282 142 240 148 214 162 204 170 200 180 202 194H246C248 176 262 162 286 156 298 153 308 151 312 146Z" fill="url(#sc)"/>
+  <path d="M312 146C282 142 240 148 214 162" fill="none" stroke="#ff7a70" stroke-opacity=".55" stroke-width="1.3"/>
+  <path d="M232 170C244 162 262 158 280 156L276 166C262 168 248 174 240 186Z" fill="#050102"/>
+  <g stroke="#2a0207" stroke-width="1.2"><path d="M246 170 258 166M246 176 262 171M248 182 264 176"/></g>
+  <!-- sky reflection band + horizon line -->
+  <path d="M60 128C140 124 200 116 240 104 300 96 360 108 410 132 470 142 520 146 558 156L560 160C520 152 470 148 410 140 360 118 300 106 240 112 200 124 140 132 60 136Z" fill="#fff" opacity=".22"/>
+  <path d="M48 158C160 152 300 150 420 154 480 156 530 160 560 166" fill="none" stroke="#ff9a92" stroke-opacity=".45" stroke-width="1.2"/>
+  <path d="M410 131C450 137 500 141 540 149" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2"/>
+  <path d="M176 118C200 112 222 104 244 96" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+  <rect class="glint" x="0" y="70" width="46" height="140" fill="url(#sh)" opacity=".5" transform="skewX(-22)"/>
+  <!-- rocker / sill -->
+  <path d="M190 188H394V196H190Z" fill="#0d0e10"/>
+  <path d="M190 188H394" stroke="#3a3c42" stroke-width="1"/>
  </g>
- <path d="M232 96C254 80 300 74 330 78C350 80 366 94 380 106C330 108 270 106 232 96Z" fill="url(#cg)"/>
- <path d="M300 77 296 106" stroke="#2a0207" stroke-width="3"/>
- <path d="M304 80C330 80 352 90 368 104L336 104Z" fill="#fff" opacity=".12"/>
- <path d="M218 132C250 124 290 122 312 124 296 134 288 150 284 166H226C218 156 214 144 218 132Z" fill="#14020a"/>
- <g stroke="#3a0b14" stroke-width="2"><path d="M234 138h56M230 148h56M232 158h52"/></g>
- <path d="M314 112C320 140 318 162 312 182" fill="none" stroke="#3a0208" stroke-width="1.6"/>
- <path d="M384 104C392 98 404 98 408 104L404 110 388 110Z" fill="#b80c1a" stroke="#3a0208" stroke-width="1.2"/>
- <g stroke="#3a0208" stroke-width="2.2"><path d="M84 134 98 132M104 132 118 131M124 130 138 129"/></g>
- <path d="M500 186H562L566 180 548 184 504 184Z" fill="#111"/>
- <g stroke="#111" stroke-width="3"><path d="M58 184v10M70 184v10M82 184v10"/></g>
- <path d="M46 156 50 144 72 140 70 146Z" fill="#200207"/>
- <g class="pin" transform="translate(300,58)"><circle r="12"/><text y="4.5">2</text></g>
+ <!-- glass -->
+ <path d="M240 112C258 100 284 92 312 91 334 91 350 96 362 104 374 112 386 122 396 130 340 128 290 122 240 112Z" fill="url(#gw)"/>
+ <path d="M240 112C258 100 284 92 312 91 334 91 350 96 362 104 374 112 386 122 396 130" fill="none" stroke="#0b0c0f" stroke-width="2.4"/>
+ <path d="M318 93 322 124" stroke="#0b0c0f" stroke-width="3"/>
+ <path d="M330 96C346 98 360 106 376 120L340 122Z" fill="#fff" opacity=".1"/>
+ <path d="M262 104C280 97 296 94 312 94L308 104C292 104 276 106 262 110Z" fill="#fff" opacity=".08"/>
+ <!-- door, handle, mirror, fuel cap, marker -->
+ <path d="M398 132C392 152 390 172 392 190" fill="none" stroke="#3a0208" stroke-width="1.3"/>
+ <path d="M316 126C314 146 314 168 318 188" fill="none" stroke="#3a0208" stroke-width="1.1" opacity=".8"/>
+ <path d="M346 138h20" stroke="#2a0207" stroke-width="2.4" stroke-linecap="round"/><path d="M346 137h20" stroke="#ff8a84" stroke-width=".8" stroke-linecap="round" opacity=".7"/>
+ <path d="M392 120C396 112 410 110 416 116L414 124 398 126Z" fill="#c70f1c" stroke="#3a0208" stroke-width="1"/><path d="M398 116C402 113 408 112 412 114" stroke="#fff" stroke-opacity=".6" stroke-width="1" fill="none"/><path d="M402 126 404 132" stroke="#1a0105" stroke-width="2.4"/>
+ <circle cx="214" cy="124" r="4.5" fill="none" stroke="#3a0208" stroke-width="1"/>
+ <path d="M520 172h14" stroke="#ff9a2e" stroke-width="2.4" stroke-linecap="round"/>
+ <!-- front: splitter, intakes -->
+ <path d="M484 194H556L562 186 548 194Z" fill="#0b0b0d"/>
+ <path d="M528 178C540 178 552 176 560 172L560 184 534 186Z" fill="#0e0f12"/>
+ <g stroke="#2a2c32" stroke-width="1"><path d="M532 180h24M534 183h22"/></g>
+ <!-- rear: ducktail, diffuser, light bar -->
+ <path d="M44 132 62 122 58 128 46 136Z" fill="#7e0610"/>
+ <path d="M46 160H60L62 170H47Z" fill="#0d0e10"/>
+ <g stroke="#0b0b0d" stroke-width="3"><path d="M58 188v10M68 188v10M78 188v10M88 188v10"/></g>
+ <path d="M60 196H190" stroke="#0d0e10" stroke-width="3"/>
+ <path d="M60 196C68 190 80 188 98 192" fill="none" stroke="#050506" stroke-width="2"/>
+ <g class="pin"><path class="ld" d="M300 90L320 56H340"/><circle class="rp" cx="300" cy="90" r="5"/><circle class="dot" cx="300" cy="90" r="4"/><g class="lb"><rect x="340" y="47" width="44" height="18" rx="4"/><text x="362" y="59.5">BODY</text></g></g>
 </g>
 
-<!-- 5 lights & camera fx -->
+<!-- 5 lights / camera fx -->
 <g class="p5 part">
- <path class="beam" d="M560 140 640 112V196L560 150Z" fill="url(#cbm)"/>
- <path d="M522 128C534 130 548 135 558 141L556 145C544 140 532 136 520 134Z" fill="#fffbe0" style="filter:drop-shadow(0 0 5px #fff6c8)"/>
- <path d="M47 148 66 143 67 147 48 152Z" fill="#ff2a2a" style="filter:drop-shadow(0 0 6px #ff2a2a)"/>
- <g class="pin" transform="translate(588,112)"><circle r="12"/><text y="4.5">5</text></g>
+ <path class="beam" d="M560 160 640 132V214L560 170Z" fill="url(#cbm)"/>
+ <path d="M508 150C524 151 542 155 556 161L555 165C540 160 524 157 506 156Z" fill="#fffbe6" style="filter:drop-shadow(0 0 4px #fff6c8)"/>
+ <path d="M512 159C526 160 540 163 552 168" stroke="#fffbe6" stroke-width="1.2" opacity=".8" fill="none"/>
+ <path d="M45 140 64 136 64 140 45 144Z" fill="#ff2626" style="filter:drop-shadow(0 0 5px #ff2626)"/>
+ <path d="M46 148 58 146 58 150 46 152Z" fill="#ff2626" opacity=".8"/>
+ <g class="pin"><path class="ld" d="M548 160L534 112H520"/><circle class="rp" cx="548" cy="160" r="5"/><circle class="dot" cx="548" cy="160" r="4"/><g class="lb"><rect x="430" y="103" width="90" height="18" rx="4"/><text x="475" y="115.5">LIGHTS &amp; FX</text></g></g>
 </g>
 
 <!-- 3 wheels -->
 <g class="p3 part">
- <g class="wr"><use href="#cwheel" x="150" y="178"/></g>
- <g class="wf"><use href="#cwheel" x="460" y="178"/></g>
- <g fill="#ffcc4d"><circle class="sp" style="--d:0s" cx="120" cy="216" r="1.8"/><circle class="sp" style="--d:.3s" cx="128" cy="218" r="1.3"/><circle class="sp" style="--d:.55s" cx="114" cy="217" r="1.5"/></g>
- <g class="pin" transform="translate(460,116)"><circle r="12"/><text y="4.5">3</text></g>
+ <g class="wr"><use href="#cwheel" x="144" y="181"/></g>
+ <g class="wf"><use href="#cwheel" x="440" y="181"/></g>
+ <g fill="#ffcc4d"><circle class="sp" style="--d:0s" cx="114" cy="216" r="1.6"/><circle class="sp" style="--d:.3s" cx="122" cy="218" r="1.2"/><circle class="sp" style="--d:.55s" cx="108" cy="217" r="1.4"/></g>
+ <g class="pin"><path class="ld" d="M452 160L469 236H486"/><circle class="rp" cx="452" cy="160" r="5"/><circle class="dot" cx="452" cy="160" r="4"/><g class="lb"><rect x="486" y="227" width="117" height="18" rx="4"/><text x="544" y="239.5">WHEELS &amp; RACING</text></g></g>
 </g>
 </svg>
 </div>
@@ -603,6 +702,29 @@ document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.cl
 </script>
 <script>
 {const pr=document.getElementById('prog');if(pr&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let t=0;const up=()=>{t=0;const h=document.documentElement.scrollHeight-innerHeight;pr.style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`};addEventListener('scroll',()=>{if(!t){t=1;requestAnimationFrame(up)}},{passive:true});up()}}
+</script>
+<div class="tip" id="tip" role="tooltip"></div>
+<script>
+{
+const mo=document.getElementById('mosaic'),tip=document.getElementById('tip');
+if(mo&&tip){
+ const card=k=>{const a=document.querySelector(`#work .art[data-k="${k}"]`);return a&&a.closest('.card')};
+ const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ let x=0,y=0,raf=0;const place=()=>{raf=0;const w=tip.offsetWidth,h=tip.offsetHeight;let l=x+22,t=y+22;if(l+w>innerWidth-12)l=x-w-22;if(t+h>innerHeight-12)t=innerHeight-h-12;tip.style.translate=`${Math.max(12,l)}px ${Math.max(12,t)}px`};
+ const show=im=>{const c=card(im.dataset.k);if(!c)return;const live=c.querySelector('.live'),vis=c.querySelector('.vis');
+  tip.innerHTML=`<div class="tb"><img src="${esc(im.currentSrc||im.src)}" alt=""><div><h5>${esc(c.querySelector('h4').textContent)}</h5><div class="tr">${esc(c.querySelector('.role').textContent)}</div></div></div><p>${esc(c.querySelector('p').textContent)}</p>${(live||(vis&&vis.textContent))?`<div class="ts">${live?`<span><i></i>${esc(live.textContent)}</span>`:''}${vis&&vis.textContent?`<span>${esc(vis.textContent)}</span>`:''}</div>`:''}<div class="tg">Click to see it below ↓</div>`;
+  tip.classList.add('on')};
+ mo.addEventListener('pointerover',e=>{const im=e.target.closest('img');if(im&&e.pointerType!=='touch'){show(im);x=e.clientX;y=e.clientY;place()}});
+ mo.addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;if(!raf)raf=requestAnimationFrame(place)});
+ mo.addEventListener('pointerout',e=>{if(!e.relatedTarget||!mo.contains(e.relatedTarget)||e.relatedTarget===mo)tip.classList.remove('on')});
+ mo.addEventListener('click',e=>{const im=e.target.closest('img');if(!im)return;const c=card(im.dataset.k);if(!c)return;tip.classList.remove('on');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;c.scrollIntoView({behavior:rm?'auto':'smooth',block:'center'});c.classList.remove('spot');setTimeout(()=>{c.classList.add('in');c.classList.add('spot');setTimeout(()=>c.classList.remove('spot'),2700)},rm?0:650)});
+ mo.querySelectorAll('img').forEach(im=>{im.setAttribute('role','link');im.title='';});
+}
+}
+</script>
+<script>
+{const cs=[...document.querySelectorAll('#work .card')];cs.forEach((c,i)=>c.style.setProperty('--n',i));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('paused',!e.isIntersecting)),{rootMargin:'120px'});cs.forEach(c=>io.observe(c))}}
 </script>
 </body>
 </html>
