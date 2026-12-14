@@ -611,8 +611,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
   <div class="links">
    <a class="link" id="dc" href="https://discord.com/users/453700392946237441" target="_blank" rel="noopener"><b>Discord</b><span id="dcs">@scorpioplays · Open profile ↗</span></a>
-   <a class="link" href="https://create.roblox.com/talent/creators/5452843666"><b>Roblox Talent Hub</b><span>ScorpioBomb_0</span></a>
-   <a class="link" href="https://repvault.org/profile/scorpioplays"><b>RepVault</b><span>Reviews &amp; reputation</span></a>
+   <a class="link" href="https://create.roblox.com/talent/creators/5452843666" target="_blank" rel="noopener"><b>Roblox Talent Hub</b><span>ScorpioBomb_0 ↗</span></a>
+   <a class="link" href="https://www.roblox.com/users/5452843666/profile" target="_blank" rel="noopener"><b>Roblox profile</b><span>Games &amp; groups ↗</span></a>
+   <a class="link" href="https://repvault.org/profile/scorpioplays" target="_blank" rel="noopener"><b>RepVault</b><span>Reviews &amp; reputation ↗</span></a>
+   <a class="link" href="https://github.com/scorpiodevs" target="_blank" rel="noopener"><b>GitHub</b><span>scorpiodevs ↗</span></a>
   </div>
  </div>
 </section>
@@ -652,7 +654,7 @@ const pd=s=>{const m=/(\w{3}) (\d{4})/.exec(s||'');return m?(+m[2])*12+MO[m[1]]:
 const span=c=>{if(!c.d)return[Infinity,Infinity];const [a,b]=c.d.split('–').map(x=>x.trim());return[pd(a),/now/.test(b)?Infinity:pd(b)]};
 groups.forEach(x=>x.g.sort((p,q)=>{const [a1,b1]=span(p),[a2,b2]=span(q);return (b2-b1)||(a2-a1)||0}));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('groups').innerHTML=groups.map(x=>`<div class="group"><h3>${esc(x.t)}<small>${esc(x.s)}</small></h3><div class="cards">${x.g.map(c=>`<a class="card" href="${G+c.u}"><div class="art" data-k="${c.img}">${c.img?`<img src="${hd(c.img)}" data-k="${c.img}" alt="${esc(c.n)} game icon" loading="lazy" decoding="async" width="512" height="512">`:`<div class="ph${c.b?' b':''}">${esc(c.ph)}</div>`}</div><div class="txt"><span class="role">${esc(c.r)}${c.d?' · '+esc(c.d):''}</span><h4>${esc(c.n)}</h4><p>${esc(c.p)}</p><span class="vis" data-v="${c.img}"></span><span class="play">Play on Roblox →</span></div></a>`).join('')}</div></div>`).join('');
+document.getElementById('groups').innerHTML=groups.map(x=>`<div class="group"><h3>${esc(x.t)}<small>${esc(x.s)}</small></h3><div class="cards">${x.g.map(c=>`<a class="card" href="${G+c.u}" target="_blank" rel="noopener"><div class="art" data-k="${c.img}">${c.img?`<img src="${hd(c.img)}" data-k="${c.img}" alt="${esc(c.n)} game icon" loading="lazy" decoding="async" width="512" height="512">`:`<div class="ph${c.b?' b':''}">${esc(c.ph)}</div>`}</div><div class="txt"><span class="role">${esc(c.r)}${c.d?' · '+esc(c.d):''}</span><h4>${esc(c.n)}</h4><p>${esc(c.p)}</p><span class="vis" data-v="${c.img}"></span><span class="play">Play on Roblox →</span></div></a>`).join('')}</div></div>`).join('');
 
 const icons=['lab','cts3','speed','jumpdrive','bearcreek','anime','crash','lifeguard','salon','icecream','cts4','overdrive'];
 document.getElementById('mosaic').innerHTML=icons.map(k=>`<img src="${hd(k)}" data-k="${k}" alt="" decoding="async" width="512" height="512">`).join('');
