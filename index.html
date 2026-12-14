@@ -252,7 +252,7 @@ nav.top ul a:hover,nav.top ul a:focus-visible{color:#fff;background:#24252a}
    <div class="htags"><span>Custom chassis</span><span>Cinematic cutscenes</span><span>Analytics &amp; retention</span><span>Mobile &amp; console</span><span>Full games</span></div>
    <div class="ctas">
     <a class="btn red" href="#work">See my games</a>
-    <a class="btn" href="https://create.roblox.com/talent/creators/5452843666">Talent Hub ↗</a>
+    <a class="btn" href="#contact">Get in touch</a>
    </div>
   </div>
   <div class="mosaic" id="mosaic" aria-hidden="true"></div>
@@ -560,7 +560,7 @@ else{const io=new IntersectionObserver(es=>es.forEach(e=>{vb.classList.toggle('o
 <section id="work">
  <div class="wrap">
   <h2>Games I've worked on</h2>
-  <p class="lead"><b>Tap any card to play it.</b><span id="pn"></span> Plus many private commissions not listed here. More on my <a href="https://create.roblox.com/talent/creators/5452843666">Talent Hub</a>.</p>
+  <p class="lead"><b>Tap any card to play it.</b><span id="pn"></span> Plus many private commissions not listed here.</p>
   <div id="groups"></div>
  </div>
 </section>
@@ -611,7 +611,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
   <div class="links">
    <a class="link" id="dc" href="https://discord.com/users/453700392946237441" target="_blank" rel="noopener"><b>Discord</b><span id="dcs">@scorpioplays · Open profile ↗</span></a>
-   <a class="link" href="https://create.roblox.com/talent/creators/5452843666" target="_blank" rel="noopener"><b>Roblox Talent Hub</b><span>ScorpioBomb_0 ↗</span></a>
    <a class="link" href="https://www.roblox.com/users/5452843666/profile" target="_blank" rel="noopener"><b>Roblox profile</b><span>Games &amp; groups ↗</span></a>
    <a class="link" href="https://repvault.org/profile/scorpioplays" target="_blank" rel="noopener"><b>RepVault</b><span>Reviews &amp; reputation ↗</span></a>
    <a class="link" href="https://github.com/scorpiodevs" target="_blank" rel="noopener"><b>GitHub</b><span>scorpiodevs ↗</span></a>
@@ -652,7 +651,9 @@ const groups=[
 const MO={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
 const pd=s=>{const m=/(\w{3}) (\d{4})/.exec(s||'');return m?(+m[2])*12+MO[m[1]]:Infinity};
 const span=c=>{if(!c.d)return[Infinity,Infinity];const [a,b]=c.d.split('–').map(x=>x.trim());return[pd(a),/now/.test(b)?Infinity:pd(b)]};
-groups.forEach(x=>x.g.sort((p,q)=>{const [a1,b1]=span(p),[a2,b2]=span(q);return (b2-b1)||(a2-a1)||0}));
+const SNAP={cts3:[36,12898221],cts4:[16,97990],bearcreek:[15,35270392],lab:[4,343396],lifeguard:[3,22502976],crash:[0,33429456],icecream:[0,18732587],salon:[0,971342],speed:[0,450052],jumpdrive:[0,159084],anime:[0,9537],overdrive:[0,11]};
+const rank=(p,q)=>{const a=SNAP[p.img]||[0,0],b=SNAP[q.img]||[0,0];return (b[0]-a[0])||(b[1]-a[1])};
+groups.forEach(x=>x.g.sort(rank));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('groups').innerHTML=groups.map(x=>`<div class="group"><h3>${esc(x.t)}<small>${esc(x.s)}</small></h3><div class="cards">${x.g.map(c=>`<a class="card" href="${G+c.u}" target="_blank" rel="noopener"><div class="art" data-k="${c.img}">${c.img?`<img src="${hd(c.img)}" data-k="${c.img}" alt="${esc(c.n)} game icon" loading="lazy" decoding="async" width="512" height="512">`:`<div class="ph${c.b?' b':''}">${esc(c.ph)}</div>`}</div><div class="txt"><span class="role">${esc(c.r)}${c.d?' · '+esc(c.d):''}</span><h4>${esc(c.n)}</h4><p>${esc(c.p)}</p><span class="vis" data-v="${c.img}"></span><span class="play">Play on Roblox →</span></div></a>`).join('')}</div></div>`).join('');
 
@@ -679,7 +680,9 @@ const fmt=n=>n>=1e7?Math.floor(n/1e6)+'M':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?M
  if(!d){try{const r=await fetch('https://games.roproxy.com/v1/games?universeIds='+Object.values(UNI).join(','));d=(await r.json()).data;try{sessionStorage.setItem('sc-live',JSON.stringify({t:Date.now(),d}))}catch(e){}}catch(e){return}}
  let tot=0,pl=0;for(const g of d||[]){const k=Object.keys(UNI).find(x=>UNI[x]===g.id);if(!k)continue;tot+=g.visits||0;pl+=g.playing||0;
   document.querySelectorAll(`.vis[data-v="${k}"]`).forEach(el=>{if((g.visits||0)>=1000)el.textContent=fmt(g.visits)+' visits'});
+  SNAP[k]=[g.playing||0,g.visits||0];
   if(g.playing>0)document.querySelectorAll(`.art[data-k="${k}"]`).forEach(a=>{if(!a.querySelector('.live')){const s=document.createElement('span');s.className='live';s.innerHTML='<i></i>'+g.playing+' playing';a.appendChild(s)}})}
+ document.querySelectorAll('#groups .cards').forEach(box=>{const cs=[...box.children],key=c=>SNAP[c.querySelector('.art').dataset.k]||[0,0],srt=[...cs].sort((p,q)=>{const a=key(p),b=key(q);return (b[0]-a[0])||(b[1]-a[1])});if(srt.some((c,i)=>c!==cs[i]))srt.forEach(c=>box.appendChild(c))});
  const tv=document.getElementById('tv');if(tv&&tot>1e6&&!tv.dataset.counting)tv.textContent=Math.floor(tot/1e6)+'M+';
  const pn=document.getElementById('pn');if(pn&&pl>0)pn.textContent=` ${pl} players are in these games right now.`;
 })();
