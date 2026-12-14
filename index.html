@@ -687,8 +687,12 @@ const tl=[
 document.getElementById('tl').innerHTML=`<div class="yrs"><span></span><div><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span></span></div></div>`+tl.map(([n,s,a,b])=>{const e=b||NOW;return `<div class="row"><b>${esc(n)}<small>${esc(s)}</small></b><div class="track"><div class="bar${b?'':' now'}" style="left:${pos(a)}%;width:${(pos(e)-pos(a)).toFixed(2)}%" title="${esc(n)}"></div></div></div>`}).join('');
 
 const fmt=n=>n>=1e7?Math.floor(n/1e6)+'M':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?Math.floor(n/1e3)+'K':String(n);
-const liveTick=async first=>{let d=null;if(first){try{const c=JSON.parse(sessionStorage.getItem('sc-live')||'null');if(c&&Date.now()-c.t<60000)d=c.d}catch(e){}}
- if(!d){try{const r=await fetch('https://games.roproxy.com/v1/games?universeIds='+Object.values(UNI).join(','),{cache:'no-store'});d=(await r.json()).data;if(!d)return;try{sessionStorage.setItem('sc-live',JSON.stringify({t:Date.now(),d}))}catch(e){}}catch(e){return}}
+let liveT=0;const liveNext=ms=>{clearTimeout(liveT);liveT=setTimeout(()=>{if(document.hidden)liveNext(15000);else liveTick(false)},ms)};
+const liveTick=async first=>{let d=null;const rd=(st,max)=>{try{const c=JSON.parse(st.getItem('sc-live2')||'null');if(c&&c.d&&Date.now()-c.t<max)return c.d}catch(e){}return null};if(first)d=rd(sessionStorage,60000);
+ if(!d){try{const r=await fetch('https://games.roproxy.com/v1/games?universeIds='+Object.values(UNI).join(','),{cache:'no-store'});if(r.ok)d=(await r.json()).data}catch(e){}
+  if(d){const v=JSON.stringify({t:Date.now(),d});try{sessionStorage.setItem('sc-live2',v);localStorage.setItem('sc-live2',v)}catch(e){}liveNext(60000)}
+  else{liveNext(15000);d=rd(localStorage,600000);if(!d)return}}
+ else liveNext(60000);
  let tot=0,pl=0;for(const g of d||[]){const k=Object.keys(UNI).find(x=>UNI[x]===g.id);if(!k)continue;const n=g.playing||0;tot+=g.visits||0;pl+=n;
   document.querySelectorAll(`.vis[data-v="${k}"]`).forEach(el=>{if((g.visits||0)>=1000)el.textContent=fmt(g.visits)+' visits'});
   SNAP[k]=[n,g.visits||0];
@@ -699,8 +703,8 @@ const liveTick=async first=>{let d=null;if(first){try{const c=JSON.parse(session
  const pn=document.getElementById('pn');if(pn)pn.textContent=pl>0?` ${pl} players are in these games right now.`:'';
  const ts=document.getElementById('tip');if(ts&&ts.classList.contains('on')&&window.__tipRefresh)window.__tipRefresh();
 };
-liveTick(true);setInterval(()=>{if(!document.hidden)liveTick(false)},60000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)liveTick(false)});
+liveTick(true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)liveNext(500)});
 
 const dc=document.getElementById('dc'),dcs=document.getElementById('dcs');
 dc.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('scorpioplays');dcs.textContent='Copied: scorpioplays'}catch(e){dcs.textContent='Discord: scorpioplays'}});
