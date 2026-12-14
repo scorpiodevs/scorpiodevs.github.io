@@ -227,6 +227,12 @@ nav.top ul a:hover,nav.top ul a:focus-visible{color:#fff;background:#24252a}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .status{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid #34363c;border-radius:99px;font-size:14px;color:#c9cbd0}
 .status i{width:8px;height:8px;border-radius:50%;background:#2fd36b;box-shadow:0 0 0 4px rgba(47,211,107,.18)}
+.status{animation:stGlow 2.4s ease-in-out infinite}
+.status i{position:relative;animation:stDot 2.4s ease-in-out infinite}
+.status i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#2fd36b;animation:stRing 2.4s cubic-bezier(.2,.6,.3,1) infinite}
+@keyframes stRing{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(3.4);opacity:0}}
+@keyframes stDot{0%,100%{box-shadow:0 0 0 4px rgba(47,211,107,.18)}50%{box-shadow:0 0 0 4px rgba(47,211,107,.32),0 0 10px 2px rgba(47,211,107,.45)}}
+@keyframes stGlow{0%,100%{border-color:#34363c;box-shadow:none}50%{border-color:rgba(47,211,107,.45);box-shadow:0 0 18px rgba(47,211,107,.12)}}
 .hero h1{font-size:clamp(40px,6.2vw,72px);margin:18px 0 0}
 .hero h1 span{display:block;color:#ff4a5f;font-size:.58em;margin-top:8px}.hero .wrap.sw{display:block}
 .hero p{color:#b9bbc1;font-size:17px;max-width:54ch;margin:18px 0 0}
