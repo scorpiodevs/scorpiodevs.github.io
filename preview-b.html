@@ -352,6 +352,10 @@ const groups=[
   {n:'Work as a Lifeguard Roleplay',img:'lifeguard',r:'Scripter · BeachBlox',d:'Jan 2024 – Jul 2025',p:'Tools, vehicles, NPC dialogue, prison systems, global leaderboards and monetization.',u:'3438235544/Work-as-a-Lifeguard-Roleplay'},
   {n:'Work at a Salon Roleplay',img:'salon',r:'Scripter · ICE Saloon',d:'Mar 2023 – Jan 2024',p:'All gameplay mechanics and UI, ranking API, tipping, leaderboards and a map revamp.',u:'11238573288/Work-at-a-Salon-Roleplay'}]}
 ];
+const MO={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+const pd=s=>{const m=/(\w{3}) (\d{4})/.exec(s||'');return m?(+m[2])*12+MO[m[1]]:Infinity};
+const span=c=>{if(!c.d)return[Infinity,Infinity];const [a,b]=c.d.split('–').map(x=>x.trim());return[pd(a),/now/.test(b)?Infinity:pd(b)]};
+groups.forEach(x=>x.g.sort((p,q)=>{const [a1,b1]=span(p),[a2,b2]=span(q);return (b2-b1)||(a2-a1)||0}));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('groups').innerHTML=groups.map(x=>`<div class="group"><h3>${esc(x.t)}<small>${esc(x.s)}</small></h3><div class="cards">${x.g.map(c=>`<a class="card" href="${G+c.u}"><div class="art" data-k="${c.img}">${c.img?`<img src="${hd(c.img)}" data-k="${c.img}" alt="${esc(c.n)} game icon" loading="lazy" decoding="async" width="512" height="512">`:`<div class="ph${c.b?' b':''}">${esc(c.ph)}</div>`}</div><div class="txt"><span class="role">${esc(c.r)}${c.d?' · '+esc(c.d):''}</span><h4>${esc(c.n)}</h4><p>${esc(c.p)}</p><span class="vis" data-v="${c.img}"></span><span class="play">Play on Roblox →</span></div></a>`).join('')}</div></div>`).join('');
 
@@ -377,7 +381,7 @@ const fmt=n=>n>=1e7?Math.floor(n/1e6)+'M':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?M
 (async()=>{let d=null;try{const c=JSON.parse(sessionStorage.getItem('sc-live')||'null');if(c&&Date.now()-c.t<300000)d=c.d}catch(e){}
  if(!d){try{const r=await fetch('https://games.roproxy.com/v1/games?universeIds='+Object.values(UNI).join(','));d=(await r.json()).data;try{sessionStorage.setItem('sc-live',JSON.stringify({t:Date.now(),d}))}catch(e){}}catch(e){return}}
  let tot=0,pl=0;for(const g of d||[]){const k=Object.keys(UNI).find(x=>UNI[x]===g.id);if(!k)continue;tot+=g.visits||0;pl+=g.playing||0;
-  document.querySelectorAll(`.vis[data-v="${k}"]`).forEach(el=>el.textContent=fmt(g.visits||0)+' visits');
+  document.querySelectorAll(`.vis[data-v="${k}"]`).forEach(el=>{if((g.visits||0)>=1000)el.textContent=fmt(g.visits)+' visits'});
   if(g.playing>0)document.querySelectorAll(`.art[data-k="${k}"]`).forEach(a=>{if(!a.querySelector('.live')){const s=document.createElement('span');s.className='live';s.innerHTML='<i></i>'+g.playing+' playing';a.appendChild(s)}})}
  const tv=document.getElementById('tv');if(tv&&tot>1e6&&!tv.dataset.counting)tv.textContent=Math.floor(tot/1e6)+'M+';
  const pn=document.getElementById('pn');if(pn&&pl>0)pn.textContent=` ${pl} players are in these games right now.`;
