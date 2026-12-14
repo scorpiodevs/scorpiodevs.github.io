@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scorpio | Roblox vehicle scripter</title>
+<meta name="claude:search" content="A dark, motorsport-styled portfolio website for a Roblox Luau scripter who specializes in vehicle games. It shows a hero with game icons, key figures, specialties, project cards grouped by role, a career timeline and contact links. Similar to a developer resume or personal portfolio page.">
+<meta name="description" content="Roblox/Luau scripter with 4+ years on live games and 300+ shipped systems. Vehicle specialist: custom chassis, tuning and garages, racing, AI racers and cinematic cutscenes. Open to full-time and long-term roles. GMT+5.">
+<link rel="artifact-thumbnail" href="og-image.jpg">
+<!-- Link preview for Discord, X and WhatsApp -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scorpio · Portfolio">
+<meta property="og:title" content="Scorpio | Roblox Vehicle & Systems Scripter">
+<meta property="og:description" content="4+ years on live Roblox games, 300+ shipped systems. Custom chassis, tuning & garages, racing, AI racers and cinematic cutscenes, plus optimization and server authority. Open to full-time & long-term roles · GMT+5.">
+<meta property="og:url" content="https://scorpiodevs.github.io/">
+<meta property="og:image" content="https://scorpiodevs.github.io/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d4142f">
+<link rel="icon" href="g-avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ed,#111214);--panel:light-dark(#ffffff,#1a1b1f);--ink:light-dark(#141518,#f2f0ec);--mute:light-dark(#5b5d63,#a3a5ab);--line:light-dark(#dcd9d2,#2a2b30);--red:#d4142f;--redink:light-dark(#b30f27,#ff4a5f);--asphalt:#17181b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4.4vw,46px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(56px,8vw,96px) 0}
+.lead{color:var(--mute);max-width:62ch;margin:14px 0 0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--asphalt) 92%,transparent);backdrop-filter:blur(10px);color:#f2f0ec;border-bottom:1px solid #2a2b30}
+nav.top .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:20px}
+.brand img{width:36px;height:36px;border-radius:50%;border:2px solid var(--red);object-fit:cover}
+nav.top ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0}
+nav.top ul a{display:block;padding:10px 12px;text-decoration:none;color:#c9cbd0;border-radius:8px;font-size:15px}
+nav.top ul a:hover,nav.top ul a:focus-visible{color:#fff;background:#24252a}
+.hire{background:var(--red);color:#fff!important;font-weight:600}
+@media(max-width:700px){nav.top ul li:not(:last-child){display:none}}
+</style>
+<nav class="top" aria-label="Main">
+ <div class="wrap">
+  <a class="brand disp" href="#top"><img src="g-avatar.jpg" alt="">Scorpio</a>
+  <ul>
+   <li><a href="#work">Work</a></li>
+   <li><a href="#skills">Skills</a></li>
+   <li><a href="#timeline">Experience</a></li>
+   <li><a class="hire" href="#contact">Hire me</a></li>
+  </ul>
+ </div>
+</nav>
+
+<style>
+.hero{background:var(--asphalt);color:#f2f0ec;padding:clamp(40px,6vw,72px) 0 0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-12deg,transparent 0 46px,rgba(255,255,255,.025) 46px 48px)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.status{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid #34363c;border-radius:99px;font-size:14px;color:#c9cbd0}
+.status i{width:8px;height:8px;border-radius:50%;background:#2fd36b;box-shadow:0 0 0 4px rgba(47,211,107,.18)}
+.hero h1{font-size:clamp(40px,6.2vw,72px);margin:18px 0 0}
+.hero h1 span{display:block;color:#ff4a5f;font-size:.58em;margin-top:8px}.hero .wrap.sw{display:block}
+.hero p{color:#b9bbc1;font-size:17px;max-width:54ch;margin:18px 0 0}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid #3a3c42;color:#f2f0ec}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover,.btn:focus-visible{transform:translateY(-1px);border-color:#ff4a5f}
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;transform:rotate(-8deg) translateY(10px);margin:0 -40px -60px 0;padding-bottom:20px}
+.mosaic>*{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.45);display:block}.mosaic>.ph{display:grid}
+.mosaic>*:nth-child(4n+2),.mosaic>*:nth-child(4n+4){transform:translateY(34px)}
+.stats{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(48px,6vw,72px);border-top:1px solid #2a2b30}
+.stats div{padding:22px 0}
+.stats b{display:block;font:700 clamp(30px,4vw,44px)/1 "Chakra Petch",sans-serif;color:#fff}
+.stats span{color:#9b9da3;font-size:14px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.mosaic{margin:8px -20px 40px;grid-template-columns:repeat(5,minmax(0,1fr))}.mosaic>*:nth-child(n+11){display:none}.mosaic>*{transform:none!important}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <span class="status"><i></i>Open to full-time and long-term roles</span>
+   <h1>Scorpio<span>Roblox vehicle &amp; systems scripter</span></h1>
+   <p>Luau developer with 4+ years on live Roblox games. I build custom chassis from scratch, rework market chassis, ship the garages, tuning, racing and AI that make vehicle games feel right, direct cinematic cutscenes that make the big moments land, and use analytics, tutorials and mobile/console optimization to keep players coming back. I care about clean code, fast servers and the details players notice.</p>
+   <div class="ctas">
+    <a class="btn red" href="#work">See my games</a>
+    <a class="btn" href="https://create.roblox.com/talent/creators/5452843666">Roblox Talent Hub</a>
+   </div>
+  </div>
+  <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+ </div>
+ <div class="wrap sw"><div class="stats">
+  <div><b>4+ yrs</b><span>Scripting on Roblox</span></div>
+  <div><b>300+</b><span>Systems shipped</span></div>
+  <div><b>12</b><span>Games listed here</span></div>
+  <div><b>GMT+5</b><span>PKT, flexible hours</span></div>
+ </div></div>
+</header>
+
+<style>
+#skills .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.skill{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.skill.main{grid-row:span 4;display:flex;flex-direction:column;background:var(--red);border-color:var(--red);color:#fff}
+.skill h3{font-size:22px}
+.skill p{margin:10px 0 0;color:var(--mute)}
+.skill.main p{color:#ffe3e7}
+.skill.wide{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,170px);gap:20px;align-items:center}.skill.wide li{background:light-dark(#f6dde1,#3a1d22);color:light-dark(#8f0f1a,#ffd2d8)}.skill.wide svg{margin:0}
+@media(max-width:600px){.skill.wide{grid-column:auto;grid-template-columns:minmax(0,1fr)}.skill.wide svg{max-width:170px}}
+.skill.cine{grid-column:span 2;background:#17181b;border-color:#17181b;color:#f2f0ec;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:20px;align-items:center}
+.skill.cine p{color:#b9bbc1}.skill.cine li{background:#2a2b30}.skill.cine svg{margin:0}
+@media(max-width:900px){.skill.cine{grid-column:span 2}}@media(max-width:600px){.skill.cine{grid-column:auto;grid-template-columns:minmax(0,1fr)}}
+.skill ul{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.skill li{padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.16);font-size:14px}
+.skill svg{width:100%;height:auto;margin-top:22px;opacity:.95}.skill.main svg{margin-top:auto;padding-top:28px}
+@media(max-width:900px){#skills .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#skills .grid{grid-template-columns:minmax(0,1fr)}.skill.main{grid-row:auto}}
+</style>
+<section id="skills">
+ <div class="wrap">
+  <h2>What I build</h2>
+  <p class="lead">My main focus is vehicles, but I've also scripted whole games in roleplay, simulator and escape genres, from the first line of code to live updates.</p>
+  <div class="grid">
+   <article class="skill main">
+    <h3>Vehicle systems</h3>
+    <p>Custom chassis built from scratch, and in-depth changes to existing market chassis. Physics tuning, handling and feel.</p>
+    <ul><li>Custom chassis</li><li>Chassis modding</li><li>Garage &amp; tuning</li><li>Racing mechanics</li><li>AI racers</li><li>Vehicle VFX &amp; camera</li></ul>
+    <svg viewBox="0 0 300 110" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 78h22m40 0h120m40 0h44M26 78l6-22 46-6 36-26h84l44 28 30 6 8 20"/><path d="M118 28l-12 24h96l-30-24z" opacity=".6"/><circle cx="60" cy="80" r="18"/><circle cx="220" cy="80" r="18"/><circle cx="60" cy="80" r="6"/><circle cx="220" cy="80" r="6"/></g><g stroke="#fff" stroke-width="2" opacity=".5"><path d="M0 40h22M0 54h12M0 66h18"/></g></svg>
+   </article>
+   <article class="skill cine">
+    <div><h3>Cinematic cutscenes</h3><p>One of my most polished skills: camera paths, framing, timing and transitions that turn intros, reveals and race moments into scenes players remember.</p>
+    <ul><li>Camera paths</li><li>Tweened sequences</li><li>Reveals &amp; intros</li></ul></div>
+    <svg viewBox="0 0 190 120" aria-hidden="true"><rect x="4" y="10" width="182" height="100" rx="10" fill="none" stroke="#ff4a5f" stroke-width="3"/><path d="M4 30h182M4 90h182" stroke="#ff4a5f" stroke-width="2" opacity=".5"/><g fill="#ff4a5f" opacity=".7"><rect x="12" y="15" width="10" height="10" rx="2"/><rect x="34" y="15" width="10" height="10" rx="2"/><rect x="56" y="15" width="10" height="10" rx="2"/><rect x="78" y="15" width="10" height="10" rx="2"/><rect x="100" y="15" width="10" height="10" rx="2"/><rect x="122" y="15" width="10" height="10" rx="2"/><rect x="144" y="15" width="10" height="10" rx="2"/><rect x="166" y="15" width="10" height="10" rx="2"/><rect x="12" y="95" width="10" height="10" rx="2"/><rect x="34" y="95" width="10" height="10" rx="2"/><rect x="56" y="95" width="10" height="10" rx="2"/><rect x="78" y="95" width="10" height="10" rx="2"/><rect x="100" y="95" width="10" height="10" rx="2"/><rect x="122" y="95" width="10" height="10" rx="2"/><rect x="144" y="95" width="10" height="10" rx="2"/><rect x="166" y="95" width="10" height="10" rx="2"/></g><path d="M84 46v28l24-14z" fill="#fff"/></svg>
+   </article>
+   <article class="skill wide">
+    <div><h3>Analytics &amp; player retention</h3><p>I set up funnels and custom analytics events to see exactly how players move through a game, find where they drop off, and close the loopholes that hurt progression and revenue. Then I build guided tutorials and onboarding that teach new players fast and get them hooked from the first minute.</p>
+    <ul><li>Funnels</li><li>Custom events</li><li>Drop-off analysis</li><li>Onboarding tutorials</li><li>Retention</li></ul></div>
+    <svg viewBox="0 0 170 130" aria-hidden="true"><path d="M8 10h154l-14 26H22z" fill="#d4142f"/><path d="M26 44h118l-14 26H40z" fill="#d4142f" opacity=".75"/><path d="M44 78h82l-14 26H58z" fill="#d4142f" opacity=".5"/><rect x="70" y="110" width="30" height="14" rx="3" fill="#d4142f" opacity=".3"/></svg>
+   </article>
+   <article class="skill"><h3>Complete games</h3><p>Lead and full-stack scripting on new projects: game loop, data, UI, monetization and launch.</p></article>
+   <article class="skill"><h3>Mobile, console &amp; performance</h3><p>Mobile and console optimization (touch and gamepad controls, UI that scales to every screen, smooth frame rates on lower-end devices), plus network traffic reduction and server-authoritative design.</p></article>
+   <article class="skill"><h3>LiveOps</h3><p>Ongoing updates, events and fixes for live games, guided by the data, without breaking what players already own.</p></article>
+   <article class="skill"><h3>Clean, modular code</h3><p>Framework-based structure, Git workflow and code a team can read, extend and debug.</p></article>
+  </div>
+ </div>
+</section>
+
+<style>
+#work{background:var(--panel);border-block:1px solid var(--line)}
+.group{margin-top:48px}
+.group h3{font-size:26px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.group h3 small{font:500 15px Inter,sans-serif;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.card{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;transition:transform .15s,border-color .15s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--red)}
+.card .art{aspect-ratio:4/3;overflow:hidden;background:var(--asphalt)}
+.card .art img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{width:100%;height:100%;display:grid;place-items:center;text-align:center;color:#fff;font:700 24px/1.05 "Chakra Petch",sans-serif;padding:16px;background:linear-gradient(135deg,#d4142f,#5c0614)}
+.ph.b{background:linear-gradient(135deg,#2b2d33,#0c0d0f);border-bottom:3px solid var(--red)}
+.card .txt{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h4{margin:0;font:600 19px/1.2 "Chakra Petch",sans-serif}
+.role{color:var(--redink);font-weight:600;font-size:14px}
+.card p{margin:2px 0 0;color:var(--mute);font-size:15px;line-height:1.5}
+.play{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="work">
+ <div class="wrap">
+  <h2>Games I've worked on</h2>
+  <p class="lead">Every card opens the game on Roblox. More on my <a href="https://create.roblox.com/talent/creators/5452843666">Talent Hub profile</a>. I've also done many private commissions that aren't listed here.</p>
+  <div id="groups"></div>
+ </div>
+</section>
+
+<style>
+.tl{margin-top:36px;display:grid;gap:10px}
+.yrs{display:grid;grid-template-columns:minmax(120px,240px) minmax(0,1fr);font-size:13px;color:var(--mute)}
+.yrs div{display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:minmax(120px,240px) minmax(0,1fr);align-items:center;gap:0}
+.row b{font-weight:600;font-size:15px;padding-right:12px;line-height:1.3}
+.row b small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.track{position:relative;height:26px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 25%);border-radius:6px}
+.bar{position:absolute;top:4px;bottom:4px;border-radius:6px;background:var(--mute);opacity:.55}
+.bar.now{background:var(--red);opacity:1}
+.key{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--mute)}
+.key i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+@media(max-width:600px){.row,.yrs{grid-template-columns:minmax(0,1fr)}.yrs div{display:flex}.yrs>span{display:none}}
+</style>
+<section id="timeline">
+ <div class="wrap">
+  <h2>Experience</h2>
+  <p class="lead">Professional Roblox work since March 2023, often on several live projects at once.</p>
+  <div class="tl" id="tl"></div>
+  <div class="key"><span><i style="background:var(--red)"></i>Ongoing</span><span><i style="background:var(--mute);opacity:.55"></i>Completed</span></div>
+ </div>
+</section>
+
+<style>
+#contact{background:var(--red);color:#fff}
+#contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+#contact h2{font-size:clamp(34px,5vw,56px)}
+#contact p{color:#ffe3e7;max-width:52ch;margin:16px 0 0;font-size:17px}
+.links{display:grid;gap:12px}
+.link{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:12px 20px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.22);border-radius:14px;text-decoration:none}
+.link:hover,.link:focus-visible{background:rgba(0,0,0,.3)}
+.link b{font-weight:600}
+.link span{color:#ffd2d8;font-size:15px;text-align:right}
+button.link{width:100%;font:inherit;color:inherit;cursor:pointer;text-align:left}
+@media(max-width:820px){#contact .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--asphalt);color:#9b9da3;font-size:14px;padding:28px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<section id="contact">
+ <div class="wrap">
+  <div>
+   <h2>Let's build something players come back to</h2>
+   <p>Looking for a long-term team or a full-time role, and still open to commissions. My hours are flexible and can match yours. Message me with your project and I'll get back to you.</p>
+  </div>
+  <div class="links">
+   <button class="link" id="dc" type="button"><b>Discord</b><span id="dcs">@scorpioplays · tap to copy</span></button>
+   <a class="link" href="https://create.roblox.com/talent/creators/5452843666"><b>Roblox Talent Hub</b><span>ScorpioBomb_0</span></a>
+   <a class="link" href="https://repvault.org/profile/scorpioplays"><b>RepVault</b><span>Reviews &amp; reputation</span></a>
+  </div>
+ </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Scorpio · Roblox/Luau developer</span><span>PKT (GMT+5)</span></div></footer>
+
+<script>
+{
+const G='https://www.roblox.com/games/';
+const groups=[
+ {t:'Built from scratch',s:'Lead or sole scripter from day one',g:[
+  {n:'Escape The Lab',img:'lab',r:'Main Developer · Mysterious Games',d:'Apr 2026 – now',p:'Scripted the complete game.',u:'91464066099071/Escape-The-Lab'},
+  {n:'+1 Speed Pets Escape',img:'speed',r:'Scripter',d:'Dec 2025 – now',p:'Built and manage every system in the project.',u:'140716437839687/1-Speed-Pets-Escape'},
+  {n:'Jump Drive',img:'jumpdrive',r:'Lead Developer · Starshift Games / Allgamez',d:'Jan 2025 – now',p:'Vehicle launcher game created from scratch, now in beta.',u:'109246694072955/Jump-Drive'},
+  {n:'My Anime School',img:'anime',r:'Lead Developer · Rapid Games Studios',d:'Jun 2026 – now',p:'Scripted the whole game as lead scripter.',u:'112640265467336/My-Anime-School'}]},
+ {t:'Currently working on',s:'Live and upcoming vehicle games',g:[
+  {n:'Car Tuning Simulator 4',ph:'Car Tuning Simulator 4',r:'Current project · Beta',p:'Interiors, gauges, bodykits and aero, engine swaps, engine and suspension tuning, audio and car meets.',u:'104035061118515/Car-Tuning-Simulator-4'},
+  {n:'City Services: Bear Creek',img:'bearcreek',r:'Developer · Rapid Games Studios',d:'Jan 2026 – now',p:'Live operations and updates for a job-based town game full of vehicles and equipment.',u:'9178325092/City-Services-Bear-Creek'},
+  {n:'Car Tuning Simulator 3 LEGACY',img:'cts3',r:'Scripter',d:'Jun 2025 – now',p:'Contributor on the DC Tuning Cars Simulator team.',u:'108400669648606/Car-Tuning-Simulator-3-LEGACY'},
+  {n:'Overdrive 2: Backcountry',ph:'Overdrive 2',b:1,r:'Current project',p:'A vehicle game I’m currently scripting.',u:'112814546590093/Overdrive-2-Backcountry'}]},
+ {t:'Past projects',s:'Contracts on established live games',g:[
+  {n:'DC Crash Cars Simulator',img:'crash',r:'Scripter',d:'May 2024 – Feb 2025',p:'UI upgrades, vehicle VFX, tire customization, camera tuning and garage teleport.',u:'9739393895/DISCONTINUED'},
+  {n:'Work at an Ice Cream Parlor',img:'icecream',r:'Scripter · Glace',d:'Jan 2024 – Sep 2025',p:'Bug fixing, optimization, new systems and a full game rework.',u:'364483307/Work-at-an-Ice-Cream-Parlor'},
+  {n:'Work as a Lifeguard Roleplay',img:'lifeguard',r:'Scripter · BeachBlox',d:'Jan 2024 – Jul 2025',p:'Tools, vehicles, NPC dialogue, prison systems, global leaderboards and monetization.',u:'3438235544/Work-as-a-Lifeguard-Roleplay'},
+  {n:'Work at a Salon Roleplay',img:'salon',r:'Scripter · ICE Saloon',d:'Mar 2023 – Jan 2024',p:'All gameplay mechanics and UI, ranking API, tipping, leaderboards and a map revamp.',u:'11238573288/Work-at-a-Salon-Roleplay'}]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('groups').innerHTML=groups.map(x=>`<div class="group"><h3>${esc(x.t)}<small>${esc(x.s)}</small></h3><div class="cards">${x.g.map(c=>`<a class="card" href="${G+c.u}"><div class="art">${c.img?`<img src="g-${c.img}.jpg" alt="${esc(c.n)} game icon" loading="lazy">`:`<div class="ph${c.b?' b':''}">${esc(c.ph)}</div>`}</div><div class="txt"><span class="role">${esc(c.r)}${c.d?' · '+esc(c.d):''}</span><h4>${esc(c.n)}</h4><p>${esc(c.p)}</p><span class="play">Play on Roblox →</span></div></a>`).join('')}</div></div>`).join('');
+
+const icons=['lab','cts3','speed','jumpdrive','bearcreek','anime','crash','lifeguard','salon','icecream','cts4','lab'];
+document.getElementById('mosaic').innerHTML=icons.map(k=>k==='cts4'?`<div class="ph" style="font-size:15px">CTS 4</div>`:`<img src="g-${k}.jpg" alt="">`).join('');
+
+const S=2023,E=2027;const pos=v=>((v-S)/(E-S)*100).toFixed(2);
+const ym=(y,m)=>y+(m-1)/12;const NOW=ym(2026,12.5);
+const tl=[
+ ['Work at a Salon Roleplay','ICE Saloon',ym(2023,3),ym(2024,1)],
+ ['Work at an Ice Cream Parlor','Glace',ym(2024,1),ym(2025,9)],
+ ['Work as a Lifeguard Roleplay','BeachBlox',ym(2024,1),ym(2025,7)],
+ ['DC Crash Cars Simulator','Scripter',ym(2024,5),ym(2025,2)],
+ ['Jump Drive','Starshift Games / Allgamez',ym(2025,1),0],
+ ['Car Tuning Simulator 3 LEGACY','Scripter',ym(2025,6),0],
+ ['+1 Speed Pets Escape','Scripter',ym(2025,12),0],
+ ['City Services: Bear Creek','Rapid Games Studios',ym(2026,1),0],
+ ['Escape The Lab','Mysterious Games',ym(2026,4),0],
+ ['My Anime School','Rapid Games Studios',ym(2026,6),0]];
+document.getElementById('tl').innerHTML=`<div class="yrs"><span></span><div><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span></span></div></div>`+tl.map(([n,s,a,b])=>{const e=b||NOW;return `<div class="row"><b>${esc(n)}<small>${esc(s)}</small></b><div class="track"><div class="bar${b?'':' now'}" style="left:${pos(a)}%;width:${(pos(e)-pos(a)).toFixed(2)}%" title="${esc(n)}"></div></div></div>`}).join('');
+
+const dc=document.getElementById('dc'),dcs=document.getElementById('dcs');
+dc.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('scorpioplays');dcs.textContent='Copied: scorpioplays'}catch(e){dcs.textContent='Discord: scorpioplays'}});
+}
+</script>
+</body>
+</html>
